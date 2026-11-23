@@ -771,7 +771,8 @@ export const KB = {
       "related": [
         "gofrugal-thermal",
         "gofrugal2-select",
-        "print-triage"
+        "print-triage",
+        "ci-amount-parsing"
       ]
     },
     {
@@ -797,7 +798,8 @@ export const KB = {
       "last_verified": "2026-05",
       "visibility": "public",
       "related": [
-        "gofrugal-select-printer"
+        "gofrugal-select-printer",
+        "ci-amount-parsing"
       ]
     },
     {
@@ -1139,7 +1141,8 @@ export const KB = {
       "last_verified": "2026-05",
       "visibility": "public",
       "related": [
-        "print-triage"
+        "print-triage",
+        "logics-a5-landscape"
       ]
     },
     {
@@ -2293,7 +2296,8 @@ export const KB = {
         "ci-pagesize-a5",
         "ci-print-cutoff",
         "ci-printer-driver",
-        "print-triage"
+        "print-triage",
+        "logics-a5-landscape"
       ]
     },
     {
@@ -2341,7 +2345,8 @@ export const KB = {
         "setup-printing-types",
         "ci-a5-portrait",
         "ci-print-cutoff",
-        "print-triage"
+        "print-triage",
+        "logics-a5-landscape"
       ]
     },
     {
@@ -2553,7 +2558,8 @@ export const KB = {
       "related": [
         "ci-pagesize-a4a5",
         "ci-pagesize-a5",
-        "print-triage"
+        "print-triage",
+        "logics-a5-landscape"
       ]
     },
     {
@@ -3229,7 +3235,7 @@ export const KB = {
         "Cut on the RIGHT edge => ci-rightcut (AutoPrintMode = NO, then a custom paper size / form).",
         "Cut at the BOTTOM / last lines missing => ci-print-cutoff.",
         "Long bill SPLITS into two parts => ci-longbill-split (increase the form length).",
-        "Prints on A4 instead of 3-inch / wrong page size => ci-pagesize-a4a5, busy-3inch, marg-a4instead3. A5 problems => ci-pagesize-a5, ci-a5-portrait. Two pages => busy-twopage (Busy), tally-twopage (Tally: \"continued to page number 2\", invoice height + top margin > page).",
+        "Prints on A4 instead of 3-inch / wrong page size => ci-pagesize-a4a5, busy-3inch, marg-a4instead3. A5 problems => ci-pagesize-a5, ci-a5-portrait, logics-a5-landscape (Logics A5 landscape: set the customer printer to A4 Portrait). Two pages => busy-twopage (Busy), tally-twopage (Tally: \"continued to page number 2\", invoice height + top margin > page).",
         "Text too small / scaling wrong => ci-scaling. Remote Desktop: BillFree printer not redirecting, HP BillFree printer will not install, or 'invalid file' / 0 KB in the logs => ci-rdp (Microsoft XPS Class Driver for A4/A5, TSPrint server + client).",
         "Nothing prints from an MFP / inkjet => ci-mfp-noprint. Error 0x709 => ci-0x709. Printer will not install => ci-printer-install. Windows on a Mac (Parallels / Fusion: driver fails, no LPT port) => ci-mac-windows. BillFree will not stay the default printer (bills bypass BillFree) => ci-default-printer. Properties error => ci-printer-props.",
         "The POS is printing to the wrong printer => the per-POS select-printer records: busy-select-printer, tally-select-printer, gofrugal-select-printer, zorder-select, shopper-select, logics-select, drishti-select, monark-select, acme-printer, arnon-printer, eshopaid-windows.",
@@ -3297,7 +3303,8 @@ export const KB = {
         "busy-twopage",
         "ci-mac-windows",
         "ci-default-printer",
-        "tally-twopage"
+        "tally-twopage",
+        "logics-a5-landscape"
       ]
     },
     {
@@ -3567,13 +3574,14 @@ export const KB = {
       "category": "Common Issue",
       "system": "Universal Utility",
       "type": "error",
-      "symptom": "Universal parsing: Bill Amount is wrong or different on every bill (picks the gross / MRP total or a label instead of the net amount), although the mobile number, invoice number and date parse fine",
-      "cause": "BillFree reads the XPS text as lines, and Bill Amount rules that use line OFFSETS (e.g. \"Terms & Conditions\" -2, \"Total\" -2, \"Total T\" +1) only work if the lines always come in the same order. The Total row of a report is several separate text objects on the same height (label \"Total\", qty + gross \"0 6425\", the net amount \"4,800\", a symbol \"T\"), and the order they are written into the XPS can change from bill to bill (gross before or after the amount, \"Total\" and \"T\" merged on one line or split). An offset then lands on the gross line, on \"Total\", or on an unrelated number, so the amount keeps changing. Fields that parse reliably (Inv.No. :, DT :) do so because the label and the value are in ONE line. Field-verified Oct 2026 (Crystal Reports 8 estimate report): putting a label and the net amount in a single text object and reading it with a keyword rule fixed it on every bill.",
+      "symptom": "Universal parsing (Crystal Reports, GoFrugal and other POS): Bill Amount is wrong or different on every bill (picks the gross / MRP total or a label instead of the net amount), although the mobile number, invoice number and date parse fine",
+      "cause": "BillFree reads the XPS text as lines, and Bill Amount rules that use line OFFSETS (e.g. \"Terms & Conditions\" -2, \"Total\" -2, \"Total T\" +1) only work if the lines always come in the same order. The Total row of a report is several separate text objects on the same height (label \"Total\", qty + gross \"0 6425\", the net amount \"4,800\", a symbol \"T\"), and the order they are written into the XPS can change from bill to bill (gross before or after the amount, \"Total\" and \"T\" merged on one line or split). An offset then lands on the gross line, on \"Total\", or on an unrelated number, so the amount keeps changing. Fields that parse reliably (Inv.No. :, DT :) do so because the label and the value are in ONE line. Field-verified Oct 2026 (Crystal Reports 8 estimate report): putting a label and the net amount in a single text object and reading it with a keyword rule fixed it on every bill. Same pattern in GoFrugal (Nov 2026): the label \"Total            :\" and the amount were separate lines and the amount came sometimes above, sometimes below the label; offset rules (+1 / -1 / -4) kept missing it. Fixed in Easy Print Designer.",
       "solution": [
         "CONFIRM THE PATTERN: Download Sample XPS for 5-8 different bills and look at the lines around the total. If the same amount sits at different line positions (above or below the gross / \"Total\" line), offsets cannot work - go to the permanent fix. Note which database field is the net amount.",
         "PERMANENT FIX - make the amount carry its own label in ONE text object (do this in the POS report / invoice format; ask the POS vendor if you cannot): a formula that joins label and value, e.g. Crystal: \"NetAmt: \" & ToText({Table.Net_Amount}, 0, \"\"). Short label, unique in the bill (not \"Total\"). Use the field that is the net amount actually printed on the bill.",
         "CRYSTAL REPORTS (what worked in the field): open the report in the SAME Crystal version the POS uses (Crystal 8 report -> Crystal 8 designer; do NOT save it from a newer Crystal such as 2016 - a newer file cannot be opened by an older runtime). Make a backup copy first. Right-click the net amount box and read \"Field: ...\" for its name. Insert > Formula Field > New > name it > enter the formula > Check > Save and close. Drag the formula from Field Explorer into the footer.",
         "Right-click the OLD amount box > Format Field > Common > Suppress (do not delete it). Size the new box so the whole text fits INSIDE the printable page width: Object Size and Position, X = (right end of the footer line) - Width, Width about 0.9 in for a 3-inch bill, font 8, right-aligned. WARNING: anything outside the page edge is clipped and the clipped characters are dropped from the XPS (field case: \"NetAmt: 3\" instead of \"NetAmt: 3900\") - always check Print Preview with a long amount.",
+        "GOFRUGAL (Easy Print Designer, field-verified Nov 2026): Tools > Configuration > Device Settings > Print Profile Settings > Profile Selection > select the bill profile (e.g. SALES_GST) > PrePrint Design. Export a backup first, then Enable Editing. Double-click the footer label (e.g. \"Total            :\" - padded with spaces) and change it to a short unique label such as \"Bill Amt:\" (no padding) > Apply. Move the amount field (e.g. \"Bill Net\") right next to the label on the SAME row (select it and use the arrow keys / Properties position if dragging does not move it); keep it wide enough for a 5-digit amount. Save, update the profile, restart GoFrugal, and confirm in Download Sample XPS that the raw line reads \"Bill Amt: 2080\". If the label and value still come as separate lines, use a prefix on the amount field (field Properties) or ask GoFrugal support.",
         "BILLFREE RULE: Bill Amount - Start Line Keyword = the label (e.g. NetAmt), End Line Keyword = the same label, offsets EMPTY, Keyword Before = the label with colon (e.g. NetAmt:). Delete the old offset-based Bill Amount rules (they are what pick the wrong line).",
         "TEST: print 8-10 different bills (with and without discount, amount under 1,000, 5-digit amount, 1 item and many items) and check Download Sample XPS shows the label + full amount each time, and the amount in the BillFree bill is the NET amount. Also check the paper bill still shows the amount.",
         "INTERIM ONLY (when the report cannot be changed yet) - ordered offset rules that cover the layouts seen so far: (1) keyword \"Total T\" offset +1, (2) \"Total\" offset +2, (3) \"Total\" offset -2. Start and End keyword/offset identical in each rule. They cover only the orders already seen, so a new order can pick the gross again - spot-check the backend amounts of this merchant until the permanent fix is done.",
@@ -3606,17 +3614,73 @@ export const KB = {
         "estimate",
         "download sample xps",
         "field mapper",
-        "total"
+        "total",
+        "gofrugal",
+        "easy print",
+        "easy print designer",
+        "print profile",
+        "bill amt",
+        "raw lines change",
+        "raw data changes"
       ],
       "level": "L2",
       "images": [],
-      "last_verified": "2026-10",
+      "last_verified": "2026-11",
       "visibility": "public",
       "related": [
         "setup-printing-types",
         "ci-webpos-parsing",
         "setup-directory",
-        "tally-bitmap-mode"
+        "tally-bitmap-mode",
+        "gofrugal-select-printer",
+        "gofrugal-thermal"
+      ]
+    },
+    {
+      "id": "logics-a5-landscape",
+      "category": "POS Integration",
+      "system": "Logics",
+      "type": "printing",
+      "symptom": "Logics ERP: the bill format is A5 landscape and the BillFree printer is set to A4 landscape, but the print comes out wrong on the customer's printer (alignment / orientation) - fixed by setting the customer's own printer to A4 Portrait",
+      "cause": "Three page settings are involved and they did not agree: the POS bill format (A5 landscape), the BillFree capture page (A4 landscape) and the customer's physical printer paper setting. Field fix (Logics, A5 landscape format): set the customer's printer paper to A4 with orientation PORTRAIT - the print then came out correct, with the POS (A5 landscape) and BillFree (A4 landscape) left unchanged. Likely mechanism (not verified): office printers feed an A4 sheet portrait and the driver rotates a landscape page to suit; if the printer's own setting is landscape or another size the forwarded job gets rotated or scaled a second time. The exact symptom (cut / rotated / shifted) was not recorded for this case - add it when seen again.",
+      "solution": [
+        "NOTE THE THREE SETTINGS FIRST: POS bill format (here A5 landscape), BillFree printer page size + orientation (here A4 landscape), and the customer's printer paper size + orientation. Write the third one down before changing it, so you can go back.",
+        "FIX (field-verified): open the customer's physical printer - Devices and Printers > right-click the printer > Printing preferences, and also Printer properties > Advanced > Printing Defaults - and set Paper size = A4, Orientation = Portrait. Apply on both screens. Leave the POS format (A5 landscape) and the BillFree printer (A4 landscape) as they are.",
+        "TEST: print one real bill with Print Options \"BillFree + Print\" (or Print Only) and check the paper copy against the POS preview - nothing cut, rotated or shifted. Also open the digital bill to confirm it is still fine.",
+        "IF IT IS STILL WRONG (untested options): (a) set the BillFree printer to A5 landscape to match the POS format - rule of ci-pagesize-a4a5: BillFree page size follows the POS format, the physical printer follows the paper; (b) apply the two-level A5 settings of ci-pagesize-a5 (General page size and Advanced/Capture page size) on both printers; (c) change one thing at a time and print after each change.",
+        "Where to change the printer in Logics itself: Continuous Folder > Sale Bill - Print Designer > File > Printer Settings (logics-select). Change the format there only if the Windows printer settings above do not fix it."
+      ],
+      "tags": [
+        "logics",
+        "logics erp",
+        "a5",
+        "a5 landscape",
+        "a4 landscape",
+        "a4 portrait",
+        "landscape",
+        "portrait",
+        "orientation",
+        "page size",
+        "paper size",
+        "rotated",
+        "print misaligned",
+        "customer printer",
+        "printer settings",
+        "printing preferences",
+        "printing defaults",
+        "billfree printer a4",
+        "forward print"
+      ],
+      "level": "L1",
+      "images": [],
+      "last_verified": "2026-11",
+      "visibility": "public",
+      "related": [
+        "logics-select",
+        "ci-pagesize-a4a5",
+        "ci-pagesize-a5",
+        "ci-a5-portrait",
+        "print-triage"
       ]
     }
   ],

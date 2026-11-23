@@ -342,6 +342,30 @@
       "expect": [
         "ci-amount-parsing"
       ]
+    },
+    {
+      "q": "logics a5 landscape billfree a4 landscape print wrong set customer printer a4 portrait",
+      "expect": [
+        "logics-a5-landscape"
+      ]
+    },
+    {
+      "q": "logics pos bill printing wrong orientation through billfree customer printer paper size",
+      "expect": [
+        "logics-a5-landscape"
+      ]
+    },
+    {
+      "q": "gofrugal amount not fetching every bill raw lines change total parsing rule",
+      "expect": [
+        "ci-amount-parsing"
+      ]
+    },
+    {
+      "q": "easy print designer label and amount same line for billfree parsing",
+      "expect": [
+        "ci-amount-parsing"
+      ]
     }
   ]
 }
