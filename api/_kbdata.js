@@ -293,7 +293,8 @@ export const KB = {
       "visibility": "internal",
       "related": [
         "setup-universal",
-        "ci-amount-parsing"
+        "ci-amount-parsing",
+        "ci-403-network-block"
       ]
     },
     {
@@ -2439,7 +2440,8 @@ export const KB = {
       "solution": [
         "Cause 1 (AV/firewall): add allow rules for C:\\BillFree\\BillFree.exe and the C:\\BillFree\\Data folder.",
         "Cause 2 (permissions): right-click BillFree.exe and the Data folder > Properties > Security > ensure 'Users' group has Full Control.",
-        "Cause 3 (inactive MID): confirm in backend that the merchant's MID is Active and configured."
+        "Cause 3 (inactive MID): confirm in backend that the merchant's MID is Active and configured.",
+        "Cause 4 (network blocked): if billfree.in itself shows 403 Forbidden on that network (curl -I shows Server: awselb/2.0), the merchant public IP is blocked at BillFree's AWS side - see ci-403-network-block."
       ],
       "tags": [
         "delivery",
@@ -2455,7 +2457,8 @@ export const KB = {
       "visibility": "public",
       "related": [
         "ci-notdeliver-data",
-        "tally-billtransfer"
+        "tally-billtransfer",
+        "ci-403-network-block"
       ]
     },
     {
@@ -2774,7 +2777,8 @@ export const KB = {
       "visibility": "internal",
       "related": [
         "ci-print-crash",
-        "appendix-glossary"
+        "appendix-glossary",
+        "ci-403-network-block"
       ]
     },
     {
@@ -3681,6 +3685,60 @@ export const KB = {
         "ci-pagesize-a5",
         "ci-a5-portrait",
         "print-triage"
+      ]
+    },
+    {
+      "id": "ci-403-network-block",
+      "category": "Common Issue",
+      "system": "Delivery",
+      "type": "error",
+      "symptom": "Bills stuck in C:\\BillFree\\Data and not uploading on ONE network only - the billfree.in website itself shows \"403 Forbidden\" on that network, but works on another network / mobile hotspot",
+      "cause": "BillFree's servers sit behind an AWS load balancer with a firewall (AWS WAF). If that firewall blocks the merchant's public IP - for example a rate-based rule tripped by repeated upload retries, an IP-reputation list (shared ISP IPs), or a manual block list - every request from that network gets 403, so both the website and the Universal utility uploads fail and files stay in the Data folder. Proof that it is BillFree's side and not the PC / ISP: `curl -I https://billfree.in` returns \"HTTP/1.1 403 Forbidden\" with header \"Server: awselb/2.0\" (only the AWS load balancer sends this), DNS resolves to BillFree's real IPs, and the same PC works after switching network. Field-verified Dec 2026: website and uploads worked again as soon as the network (public IP) was changed. Which WAF rule blocked the IP was not confirmed - that needs the AWS logs.",
+      "solution": [
+        "DO NOT DELETE THE FILES: copy everything in C:\\BillFree\\Data to a backup folder first (copy, not move). The utility removes a file only after a successful upload.",
+        "CONFIRM THE BLOCK (CMD on that PC): curl -I https://billfree.in -> \"403 Forbidden\" + \"Server: awselb/2.0\" = blocked at BillFree's AWS load balancer. nslookup billfree.in and nslookup billfree.in 8.8.8.8 must return the same IPs (if they differ, it is a DNS problem instead - set DNS to 8.8.8.8 / 1.1.1.1). curl ifconfig.me = the blocked public IP - note it down.",
+        "PROVE IT IS THE NETWORK: connect the same PC to a mobile hotspot and open billfree.in. Website opens = the public IP of the merchant network is blocked. Still 403 on the hotspot = not an IP block; check the PC proxy settings and the antivirus web shield.",
+        "IMMEDIATE WORKAROUND (field-verified): change the network / public IP - mobile hotspot or a second ISP; or power off the router/ONT for 5-10 minutes so a dynamic-IP connection gets a new IP (check curl ifconfig.me changed and curl -I no longer returns 403). If the ISP gives a static IP, ask the ISP for a new one. Do not use a free VPN (often blocked too, and customer data passes through an unknown server). NOTE: ipconfig /flushdns and ipconfig /release + /renew do NOT fix this - DNS was already correct, and release/renew only changes the PC's local LAN IP (192.168.x.x), not the public IP the firewall sees. Only a new public IP (router/ONT power-off on a dynamic connection, ISP change, hotspot) or BillFree unblocking helps.",
+        "If the block may be rate-based (many failed upload retries), closing the BillFree utility for about 30 minutes can let it lift - then retest with curl -I before starting the utility again (assumption, not verified).",
+        "AFTER THE NETWORK WORKS: restart the utility (tray > Exit, then C:\\BillFree\\Bill_Free.exe) and watch C:\\BillFree\\Data empty. If old files do not upload on their own, tell L2 and keep the backup.",
+        "ESCALATE TO L2 / DEVOPS even if the workaround fixed it (permanent fix is on BillFree's AWS side, or it will happen again): send the MID, the blocked public IP, ISP name, time it started, and the full curl -I output; ask them to check the AWS WAF on the billfree.in load balancer (sampled requests) to see which rule blocked the IP and unblock / whitelist it."
+      ],
+      "tags": [
+        "403",
+        "403 forbidden",
+        "forbidden",
+        "awselb",
+        "aws",
+        "waf",
+        "firewall",
+        "ip blocked",
+        "ip block",
+        "website not opening",
+        "billfree.in not opening",
+        "not uploading",
+        "data folder",
+        "bills stuck",
+        "stuck in data folder",
+        "network",
+        "one network",
+        "hotspot",
+        "public ip",
+        "router restart",
+        "curl",
+        "nslookup",
+        "dns",
+        "upload failed",
+        "flushdns",
+        "release renew"
+      ],
+      "level": "L2",
+      "images": [],
+      "last_verified": "2026-12",
+      "visibility": "public",
+      "related": [
+        "ci-notdeliver-nodata",
+        "appendix-escalation",
+        "setup-directory"
       ]
     }
   ],

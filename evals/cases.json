@@ -366,6 +366,24 @@
       "expect": [
         "ci-amount-parsing"
       ]
+    },
+    {
+      "q": "billfree website showing 403 forbidden and bills not uploading from data folder",
+      "expect": [
+        "ci-403-network-block"
+      ]
+    },
+    {
+      "q": "universal utility not working on one network only works on hotspot awselb",
+      "expect": [
+        "ci-403-network-block"
+      ]
+    },
+    {
+      "q": "merchant ip blocked aws waf billfree.in forbidden",
+      "expect": [
+        "ci-403-network-block"
+      ]
     }
   ]
 }
