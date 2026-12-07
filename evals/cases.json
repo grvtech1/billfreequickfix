@@ -414,6 +414,12 @@
       "expect": [
         "universal-multi-store"
       ]
+    },
+    {
+      "q": "company name keyword has multiple companies universal parsing rule fetch invoice prefix branch",
+      "expect": [
+        "universal-multi-store"
+      ]
     }
   ]
 }

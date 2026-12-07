@@ -3752,7 +3752,7 @@
       "system": "Tally",
       "type": "setup",
       "symptom": "Tally API integration: one merchant runs several companies (or godowns / invoice series) in the same Tally and each branch's digital bills must go to its OWN MID and be delivered under that branch's name - how to set it up (HO / parent MID, Store Identifier, Has Multiple Companies, Company Name Keyword)",
-      "cause": "By default every bill from one Tally goes to the single MID configured. For a multi-branch merchant, BillFree has to tell the branches apart from something in the bill and match it to a MID. Field practice (Dec 2026): create one MID per branch, map them under the merchant's HO / parent MID, and in the backend POS Selection of the HO set Has Multiple Companies = Yes and put the branch identifiers in Company Name Keyword; in Tally the BillFree Configuration screen decides WHICH value is used to separate the branches (Store Identifier). The bill is then added to that branch's MID and delivered with that branch's name.",
+      "cause": "By default every bill from one Tally goes to the single MID configured. For a multi-branch merchant, BillFree has to tell the branches apart from something in the bill and match it to a MID. Field practice (Dec 2026): create one MID per branch, map them under the merchant's HO / parent MID, and in the backend POS Selection of the HO set Has Multiple Companies = Yes and put the branch identifiers in Company Name Keyword; in Tally the BillFree Configuration screen decides WHICH value is used to separate the branches (Store Identifier). The bill is then added to that branch's MID and delivered with that branch's name. The same backend field (Company Name Keyword) is also used for Universal setups, where the identifier is fetched by a parsing rule instead of Tally's Store Identifier - see universal-multi-store.",
       "solution": [
         "DECIDE HOW THE BRANCHES DIFFER in Tally - this is the Store Identifier. The Tally BillFree Configuration screen offers: Not Applicable (single store - default), Company Name (each branch is a separate company in the same Tally), Godown Name (branches are godowns of one company), Invoice Number (branches are told apart by the invoice number / series).",
         "BACKEND - MIDS: create one MID for each branch and map them all under the merchant's HO / parent MID (the exact backend screen for the mapping was not captured - add it here when seen). Keep a list: branch name -> MID.",
@@ -3806,14 +3806,15 @@
       "system": "Universal Utility",
       "type": "setup",
       "symptom": "Universal setup: one merchant has several stores / companies / branches that print the SAME invoice format through BillFree - how to send each branch's digital bills to its own MID (HO / parent MID + Store Identifier)",
-      "cause": "With the Universal print-capture setup every PC sends its bills to the one MID entered in the BillFree Configuration. When several branches share one invoice format, nothing in the format tells BillFree which branch a bill belongs to, so a value that is unique to each branch must be configured. Field practice (Dec 2026): use the merchant's HO / parent MID with one child MID per branch, and in the Universal setup configure a Store Identifier whose value is the unique text of that organization - for example the invoice prefix or series. Because the invoice format (and so the parsing rules) is the same, only this identifier separates the branches.",
+      "cause": "With the Universal print-capture setup every PC sends its bills to the one MID entered in the BillFree Configuration. When several branches share one invoice format, nothing in the format tells BillFree which branch a bill belongs to, so a value that is unique to each branch must be configured. Field practice (Dec 2026): use the merchant's HO / parent MID with one child MID per branch, and in the Universal setup configure a Store Identifier whose value is the unique text of that organization - for example the invoice prefix or series. Because the invoice format (and so the parsing rules) is the same, only this identifier separates the branches. Clarified Dec 2026: the identifier is read from the bill by a parsing / data-fetching rule in the Universal config, and compared with the values in the backend Company Name Keyword of the HO MID (|| separated) - the same backend field the Tally API setup uses.",
       "solution": [
         "CHECK WHEN YOU NEED IT: the merchant has more than one store / company and wants each branch's bills under its own MID and its own name, and the invoice format is the same for all branches. (Tally API integration has its own setup - see tally-multi-company.)",
         "FIND THE UNIQUE VALUE per branch in the printed invoice: the invoice prefix or series (e.g. a different letter code or number series for each branch). It must be different for every branch and never appear in another branch's bills.",
         "BACKEND - MIDS: create one MID for each branch and map them under the merchant's HO / parent MID. Keep a list: branch -> MID -> unique prefix / series.",
-        "UNIVERSAL SETUP: in the Universal setup configure the Store Identifier and put down each branch's unique value (invoice prefix / series). The exact screen and field - BillFree Configuration on the PC, or the backend parsing / POS settings - was not captured for Universal; add a screenshot here when seen.",
+        "UNIVERSAL CONFIG (parsing / data-fetching rules): while building the merchant's config on the server, add a rule that FETCHES the branch identifier from the bill - the invoice prefix / series text - the same way the Invoice Number rule works (Start Line Keyword, offsets, Keyword Before / After). Check it with Download Sample XPS: the fetched value must be exactly the text you will put in the backend. Which Field Name in the rule dropdown is used for this identifier was not captured - add it here when seen.",
+        "BACKEND KEYWORD (same field as Tally): on the HO MID, POS Selection screen, set Has Multiple Companies = Yes and put the unique values of the branches (invoice prefix / series) in Company Name Keyword, several values separated by ||. The bill is matched to the branch MID by comparing the value fetched by the parsing rule with these keywords.",
         "TEST: print one bill per branch through the BillFree printer (PDF + JSON should appear in C:BillFreeData), answer the popup, and confirm in the backend that every bill landed in the right branch MID and that the WhatsApp message shows that branch's name.",
-        "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) where exactly the Store Identifier is set for Universal and its field name; (b) how the value is matched (whole prefix at the start of the invoice number, or anywhere in the bill text); (c) whether the value is entered on the HO or on each child MID; (d) what happens to a bill that matches no value; (e) what to do when the branches use DIFFERENT invoice formats (separate parsing rules per branch).",
+        "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) the exact Field Name of the identifier rule in the Universal config; (b) how the fetched value is compared with Company Name Keyword (whole value vs part of it; effect of Exact Match Company Name Yes / No); (c) which MID holds which keyword (HO or each child); (d) what happens to a bill that matches no keyword; (e) what to do when the branches use DIFFERENT invoice formats (separate parsing rules per branch).",
         "IF A BILL GOES TO THE WRONG BRANCH: two branches share a prefix / series, the value was typed differently from the printed invoice (spaces, case, a leading zero), or the Universal PC is configured with the wrong MID. Compare the printed invoice number with the configured value character by character."
       ],
       "tags": [
@@ -3837,7 +3838,12 @@
         "separate bills",
         "bills to different mid",
         "branch name",
-        "digital bill branch name"
+        "digital bill branch name",
+        "company name keyword",
+        "has multiple companies",
+        "parsing rule",
+        "data fetching rule",
+        "pos selection"
       ],
       "level": "L2",
       "images": [],
