@@ -327,7 +327,8 @@ export const KB = {
       "last_verified": "2026-05",
       "visibility": "internal",
       "related": [
-        "setup-universal"
+        "setup-universal",
+        "tally-multi-company"
       ]
     },
     {
@@ -743,7 +744,8 @@ export const KB = {
         "tally-billtransfer",
         "api-flow",
         "tally-twopage",
-        "tally-tdl-notloaded"
+        "tally-tdl-notloaded",
+        "tally-multi-company"
       ]
     },
     {
@@ -1992,7 +1994,8 @@ export const KB = {
         "busy-api-vsg",
         "busy-api-discount",
         "busy-api-digitalbill",
-        "busy-email"
+        "busy-email",
+        "tally-multi-company"
       ]
     },
     {
@@ -2979,7 +2982,8 @@ export const KB = {
       "related": [
         "tally-api-tdl",
         "tally-bitmap-mode",
-        "tally-twopage"
+        "tally-twopage",
+        "tally-multi-company"
       ],
       "images": [
         {
@@ -3739,6 +3743,59 @@ export const KB = {
         "ci-notdeliver-nodata",
         "appendix-escalation",
         "setup-directory"
+      ]
+    },
+    {
+      "id": "tally-multi-company",
+      "category": "POS Integration",
+      "system": "Tally",
+      "type": "setup",
+      "symptom": "Tally API integration: one merchant runs several companies (or godowns / invoice series) in the same Tally and each branch's digital bills must go to its OWN MID and be delivered under that branch's name - how to set it up (HO / parent MID, Store Identifier, Has Multiple Companies, Company Name Keyword)",
+      "cause": "By default every bill from one Tally goes to the single MID configured. For a multi-branch merchant, BillFree has to tell the branches apart from something in the bill and match it to a MID. Field practice (Dec 2026): create one MID per branch, map them under the merchant's HO / parent MID, and in the backend POS Selection of the HO set Has Multiple Companies = Yes and put the branch identifiers in Company Name Keyword; in Tally the BillFree Configuration screen decides WHICH value is used to separate the branches (Store Identifier). The bill is then added to that branch's MID and delivered with that branch's name.",
+      "solution": [
+        "DECIDE HOW THE BRANCHES DIFFER in Tally - this is the Store Identifier. The Tally BillFree Configuration screen offers: Not Applicable (single store - default), Company Name (each branch is a separate company in the same Tally), Godown Name (branches are godowns of one company), Invoice Number (branches are told apart by the invoice number / series).",
+        "BACKEND - MIDS: create one MID for each branch and map them all under the merchant's HO / parent MID (the exact backend screen for the mapping was not captured - add it here when seen). Keep a list: branch name -> MID.",
+        "BACKEND - HO MID, POS Selection screen: System Used = Tally; Has Multiple Companies = Yes (dropdown Yes / No); in Company Name Keyword enter the identifying text of the branches, several values separated by || (the field itself says \"separate using ||\"). Custom Store Tag/Key is a similar field (also separated by ||) - its exact use is not confirmed yet. Exact Match Company Name (Yes / No) and Send W/O Mobile no. bill (Yes / No) are on the same screen.",
+        "TALLY: Go To > BillFree Configuration (screen titled Configuration). Set Store Identifier to the option chosen in step 1 (Company Name / Godown Name / Invoice Number). The other settings on that screen (Discount Ledger, Page Size and Orientation for Sales and POS, Show Ledger In POS, Show BillFree Pop-up?, Collect Profile?) are unrelated to the branch split. Press Enter / Accept to save.",
+        "TEST: with the TDL loaded and logged in (tally-api-tdl), save one bill from EACH branch with a test mobile number and answer Yes to the BillFree popup. Check in the backend that every bill landed in its own branch MID and that the WhatsApp message shows that branch's name - not the HO name and not another branch.",
+        "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) exactly how a keyword is matched to a child MID (which MID holds which keyword, and whether the keyword is typed on the HO or on each child); (b) what happens to a bill whose value matches no keyword (HO MID, or not sent); (c) what Exact Match Company Name = Yes / No changes (whole name must match vs part of the name); (d) what Custom Store Tag/Key is used for. Update this record with the answers.",
+        "IF BILLS GO TO THE WRONG BRANCH: the Store Identifier chosen in Tally does not match what the keyword contains (e.g. Store Identifier = Company Name but the keyword is a godown name), or a keyword is spelled differently from the Tally value. Compare the exact text in Tally with the keyword, character by character. Same keyword text in two branches also mixes them."
+      ],
+      "tags": [
+        "tally",
+        "tally api",
+        "multiple companies",
+        "multi company",
+        "multiple branches",
+        "branches",
+        "multi store",
+        "multi mid",
+        "ho mid",
+        "parent mid",
+        "head office",
+        "child mid",
+        "store identifier",
+        "company name",
+        "godown name",
+        "invoice number",
+        "company name keyword",
+        "has multiple companies",
+        "custom store tag",
+        "exact match company name",
+        "pos selection",
+        "separate bills",
+        "bills to different mid",
+        "digital bill branch name"
+      ],
+      "level": "L2",
+      "images": [],
+      "last_verified": "2026-12",
+      "visibility": "public",
+      "related": [
+        "tally-api-tdl",
+        "tally-invoice-title",
+        "busy-api-config",
+        "onboarding"
       ]
     }
   ],

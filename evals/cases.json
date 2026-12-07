@@ -384,6 +384,24 @@
       "expect": [
         "ci-403-network-block"
       ]
+    },
+    {
+      "q": "tally merchant has multiple companies send digital bills to separate mid for each branch",
+      "expect": [
+        "tally-multi-company"
+      ]
+    },
+    {
+      "q": "company name keyword has multiple companies store identifier godown name invoice number ho mid",
+      "expect": [
+        "tally-multi-company"
+      ]
+    },
+    {
+      "q": "one tally multiple branches bills going to wrong mid parent mid child mid mapping",
+      "expect": [
+        "tally-multi-company"
+      ]
     }
   ]
 }
