@@ -226,7 +226,8 @@ export const KB = {
         "print-triage",
         "busy-mobile-field",
         "tally-mobile-tdl",
-        "ci-amount-parsing"
+        "ci-amount-parsing",
+        "ci-mobile-lines-shift"
       ]
     },
     {
@@ -296,7 +297,8 @@ export const KB = {
       "related": [
         "setup-universal",
         "ci-amount-parsing",
-        "ci-403-network-block"
+        "ci-403-network-block",
+        "ci-mobile-lines-shift"
       ]
     },
     {
@@ -3195,7 +3197,8 @@ export const KB = {
         "ci-blackbar-preview",
         "tally-bitmap-mode",
         "print-triage",
-        "ci-amount-parsing"
+        "ci-amount-parsing",
+        "ci-mobile-lines-shift"
       ]
     },
     {
@@ -3602,6 +3605,7 @@ export const KB = {
         "Right-click the OLD amount box > Format Field > Common > Suppress (do not delete it). Size the new box so the whole text fits INSIDE the printable page width: Object Size and Position, X = (right end of the footer line) - Width, Width about 0.9 in for a 3-inch bill, font 8, right-aligned. WARNING: anything outside the page edge is clipped and the clipped characters are dropped from the XPS (field case: \"NetAmt: 3\" instead of \"NetAmt: 3900\") - always check Print Preview with a long amount.",
         "GOFRUGAL (Easy Print Designer, field-verified Nov 2026): Tools > Configuration > Device Settings > Print Profile Settings > Profile Selection > select the bill profile (e.g. SALES_GST) > PrePrint Design. Export a backup first, then Enable Editing. Double-click the footer label (e.g. \"Total            :\" - padded with spaces) and change it to a short unique label such as \"Bill Amt:\" (no padding) > Apply. Move the amount field (e.g. \"Bill Net\") right next to the label on the SAME row (select it and use the arrow keys / Properties position if dragging does not move it); keep it wide enough for a 5-digit amount. Save, update the profile, restart GoFrugal, and confirm in Download Sample XPS that the raw line reads \"Bill Amt: 2080\". If the label and value still come as separate lines, use a prefix on the amount field (field Properties) or ask GoFrugal support.",
         "BILLFREE RULE: Bill Amount - Start Line Keyword = the label (e.g. NetAmt), End Line Keyword = the same label, offsets EMPTY, Keyword Before = the label with colon (e.g. NetAmt:). Delete the old offset-based Bill Amount rules (they are what pick the wrong line).",
+        "FALLBACK WARNING: a TOTAL-based fallback is wrong for bills that carry a discount (TOTAL is before the discount, NET AMOUNT after it). If some bills have a NET AMOUNT line and others only TOTAL, add a TOTAL rule only after the NET AMOUNT rule works on bills with a discount, and never use blind +1 / -1 offsets around NET AMOUNT (the line above it can be a discount value). Get the raw text of a discount bill first. The same line-order problem for the mobile number is in ci-mobile-lines-shift.",
         "TEST: print 8-10 different bills (with and without discount, amount under 1,000, 5-digit amount, 1 item and many items) and check Download Sample XPS shows the label + full amount each time, and the amount in the BillFree bill is the NET amount. Also check the paper bill still shows the amount.",
         "INTERIM ONLY (when the report cannot be changed yet) - ordered offset rules that cover the layouts seen so far: (1) keyword \"Total T\" offset +1, (2) \"Total\" offset +2, (3) \"Total\" offset -2. Start and End keyword/offset identical in each rule. They cover only the orders already seen, so a new order can pick the gross again - spot-check the backend amounts of this merchant until the permanent fix is done.",
         "Cannot edit the report: send the POS vendor the formula in step 2 (or ask for a printed \"label: net amount\" line), and ask BillFree dev for a rule that takes the number-only line and rejects an amount larger than the gross total (BRD: position-aware parsing, never-guess)."
@@ -3652,7 +3656,8 @@ export const KB = {
         "setup-directory",
         "tally-bitmap-mode",
         "gofrugal-select-printer",
-        "gofrugal-thermal"
+        "gofrugal-thermal",
+        "ci-mobile-lines-shift"
       ]
     },
     {
@@ -3911,6 +3916,60 @@ export const KB = {
         "zoho-api",
         "api-flow",
         "appendix-escalation"
+      ]
+    },
+    {
+      "id": "ci-mobile-lines-shift",
+      "category": "Common Issue",
+      "system": "Universal Utility",
+      "type": "error",
+      "symptom": "Universal: the mobile number is picked up on some bills but not on others - the number sits on the same line as the \"Cust. Mob.\" label on one bill, on the line BELOW it on another and on the line ABOVE it on a third (the lines move up and down from bill to bill)",
+      "cause": "BillFree reads the XPS text line by line, and the order of the lines is not fixed: the label and the number of the same row are separate text objects, so the number can come before or after its label. Mobile rules that use a single fixed offset (+1 or -1 from the label) only fit one of those layouts. In the field case (Dec 2026) two more mistakes made it worse: (1) the keyword in two rows was typed with one space (\"Cust. Mob. :\") while the bill text has two (\"Cust. Mob.  :\"), so those rows never matched at all; (2) a plain \"Mobile No.\" row with offset -1 copies the WHOLE text of the line above the label - a label or the customer name - instead of a number. Field-verified: replacing all mobile rows with ONE Mob. RegEx rule that covers a range of lines fixed it on every layout.",
+      "solution": [
+        "CONFIRM THE PATTERN: Download Sample XPS (or open the config mode) for 6-8 bills and note where the number is relative to its label: same line, next line, previous line, or the customer name above the \"Cust. Name\" label. If it moves, offsets cannot work - use a range.",
+        "CHECK THE SPACING OF EVERY KEYWORD: a keyword must be a substring of the bill text, so \"Cust. Mob. :\" (one space) does NOT match \"Cust. Mob.  :\" (two spaces). Type the keyword without the colon / padded part (\"Cust. Mob.\", \"Cust. Name\") or copy it from the raw text.",
+        "REPLACE ALL THE MOBILE ROWS WITH ONE: Field = Mob. RegEx | Start Line Keyword = the label that opens the customer block (e.g. \"Cust. Name\") | Start offset 0 | End Line Keyword = the mobile label (e.g. \"Cust. Mob.\") | End offset 1 | Keyword Before empty. Delete the old Mob. RegEx rows and any plain \"Mobile No.\" row (it takes the whole line text, not a number).",
+        "WHY THIS WORKS: Start and End keyword + offsets define a range of lines (the Description rule already works the same way) and the regex finds the 10-digit number anywhere inside it, so the number can be on the label line, below it or above it. The range must contain the whole customer block and the line after the mobile label.",
+        "KEEP THE RANGE TIGHT: do not start more than one line above the customer label. Simulated on sample bills: a start of -2 picked the shop's own phone number on a bill that had NO customer mobile. If the number can come before the \"Cust. Name\" label, use start offset -1, not -2.",
+        "FALLBACK (if the range does not work on that config): three Mob. RegEx rows on the mobile label, each with the same Start and End keyword / offset: 0, then 1, then -1. The regex ignores lines without a number, so a row that lands on a wrong line stays empty and the next row is tried (assumption: BillFree moves on to the next row).",
+        "TEST 8-10 bills: every layout (same line, below, above, name above its label), a bill with NO mobile (the field must stay EMPTY - never a name, shop phone, GST or invoice number), and a bill whose customer name wraps onto two lines. The mobile shown in the popup must be the customer's, because a wrong number sends the bill to a stranger.",
+        "PERMANENT FIX when the POS lets you change the bill layout or the vendor can: print the label and the number as ONE string (\"Cust. Mob. : 98XXXXXXXX\"); then a same-line rule always works. Many POS have no report to edit - then the range rule above is the fix."
+      ],
+      "tags": [
+        "mobile number",
+        "mobile not fetching",
+        "mobile not picked",
+        "mobile blank",
+        "mob regex",
+        "mob. regex",
+        "mobile no",
+        "mobile number missing",
+        "lines up and down",
+        "line order",
+        "lines change",
+        "text order",
+        "range",
+        "start offset",
+        "end offset",
+        "keyword spacing",
+        "double space",
+        "cust. mob.",
+        "cust. name",
+        "parsing rule",
+        "parsing rules",
+        "config",
+        "download sample xps",
+        "universal"
+      ],
+      "level": "L2",
+      "images": [],
+      "last_verified": "2026-12",
+      "visibility": "public",
+      "related": [
+        "setup-printing-types",
+        "ci-amount-parsing",
+        "ci-webpos-parsing",
+        "setup-directory"
       ]
     }
   ],

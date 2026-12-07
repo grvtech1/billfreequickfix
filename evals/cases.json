@@ -438,6 +438,18 @@
       "expect": [
         "zoho-api"
       ]
+    },
+    {
+      "q": "mobile number not fetching on some bills lines move up and down cust mob label parsing rule",
+      "expect": [
+        "ci-mobile-lines-shift"
+      ]
+    },
+    {
+      "q": "mob regex rule number above or below label offset not working universal config",
+      "expect": [
+        "ci-mobile-lines-shift"
+      ]
     }
   ]
 }
