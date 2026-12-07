@@ -102,7 +102,8 @@
         "wizapp-phase1",
         "ci-util-install",
         "ci-mac-windows",
-        "ci-default-printer"
+        "ci-default-printer",
+        "universal-multi-store"
       ]
     },
     {
@@ -175,7 +176,8 @@
         "ci-pagesize-a4a5",
         "ci-pagesize-a5",
         "ci-print-cutoff",
-        "ci-qr-forward-blank"
+        "ci-qr-forward-blank",
+        "universal-multi-store"
       ]
     },
     {
@@ -326,7 +328,8 @@
       "visibility": "internal",
       "related": [
         "setup-universal",
-        "tally-multi-company"
+        "tally-multi-company",
+        "universal-multi-store"
       ]
     },
     {
@@ -3793,6 +3796,57 @@
         "tally-api-tdl",
         "tally-invoice-title",
         "busy-api-config",
+        "onboarding",
+        "universal-multi-store"
+      ]
+    },
+    {
+      "id": "universal-multi-store",
+      "category": "Core Setup",
+      "system": "Universal Utility",
+      "type": "setup",
+      "symptom": "Universal setup: one merchant has several stores / companies / branches that print the SAME invoice format through BillFree - how to send each branch's digital bills to its own MID (HO / parent MID + Store Identifier)",
+      "cause": "With the Universal print-capture setup every PC sends its bills to the one MID entered in the BillFree Configuration. When several branches share one invoice format, nothing in the format tells BillFree which branch a bill belongs to, so a value that is unique to each branch must be configured. Field practice (Dec 2026): use the merchant's HO / parent MID with one child MID per branch, and in the Universal setup configure a Store Identifier whose value is the unique text of that organization - for example the invoice prefix or series. Because the invoice format (and so the parsing rules) is the same, only this identifier separates the branches.",
+      "solution": [
+        "CHECK WHEN YOU NEED IT: the merchant has more than one store / company and wants each branch's bills under its own MID and its own name, and the invoice format is the same for all branches. (Tally API integration has its own setup - see tally-multi-company.)",
+        "FIND THE UNIQUE VALUE per branch in the printed invoice: the invoice prefix or series (e.g. a different letter code or number series for each branch). It must be different for every branch and never appear in another branch's bills.",
+        "BACKEND - MIDS: create one MID for each branch and map them under the merchant's HO / parent MID. Keep a list: branch -> MID -> unique prefix / series.",
+        "UNIVERSAL SETUP: in the Universal setup configure the Store Identifier and put down each branch's unique value (invoice prefix / series). The exact screen and field - BillFree Configuration on the PC, or the backend parsing / POS settings - was not captured for Universal; add a screenshot here when seen.",
+        "TEST: print one bill per branch through the BillFree printer (PDF + JSON should appear in C:BillFreeData), answer the popup, and confirm in the backend that every bill landed in the right branch MID and that the WhatsApp message shows that branch's name.",
+        "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) where exactly the Store Identifier is set for Universal and its field name; (b) how the value is matched (whole prefix at the start of the invoice number, or anywhere in the bill text); (c) whether the value is entered on the HO or on each child MID; (d) what happens to a bill that matches no value; (e) what to do when the branches use DIFFERENT invoice formats (separate parsing rules per branch).",
+        "IF A BILL GOES TO THE WRONG BRANCH: two branches share a prefix / series, the value was typed differently from the printed invoice (spaces, case, a leading zero), or the Universal PC is configured with the wrong MID. Compare the printed invoice number with the configured value character by character."
+      ],
+      "tags": [
+        "universal",
+        "universal setup",
+        "multiple stores",
+        "multiple branches",
+        "multi store",
+        "multi company",
+        "several companies",
+        "ho mid",
+        "parent mid",
+        "head office",
+        "child mid",
+        "store identifier",
+        "invoice prefix",
+        "invoice series",
+        "series",
+        "same invoice format",
+        "branch",
+        "separate bills",
+        "bills to different mid",
+        "branch name",
+        "digital bill branch name"
+      ],
+      "level": "L2",
+      "images": [],
+      "last_verified": "2026-12",
+      "visibility": "public",
+      "related": [
+        "tally-multi-company",
+        "setup-universal",
+        "setup-config-popup",
         "onboarding"
       ]
     }

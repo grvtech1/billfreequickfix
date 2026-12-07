@@ -402,6 +402,18 @@
       "expect": [
         "tally-multi-company"
       ]
+    },
+    {
+      "q": "universal setup merchant has multiple stores same invoice format separate mid for each branch",
+      "expect": [
+        "universal-multi-store"
+      ]
+    },
+    {
+      "q": "store identifier invoice prefix series universal ho mid parent mid branches",
+      "expect": [
+        "universal-multi-store"
+      ]
     }
   ]
 }
