@@ -1514,7 +1514,8 @@ export const KB = {
         "genesys-api",
         "marg-api",
         "tally-api-tdl",
-        "petpooja-api"
+        "petpooja-api",
+        "zoho-phone-missing"
       ]
     },
     {
@@ -1522,7 +1523,7 @@ export const KB = {
       "category": "API Integration",
       "system": "Zoho",
       "type": "setup",
-      "symptom": "Zoho Inventory API integration (Webhook + Workflow Rule)",
+      "symptom": "Zoho Inventory / Zoho ERP API integration (Webhook + Workflow Rule)",
       "cause": "Zoho sends invoice data to BillFree when invoice is marked Paid. No plugin needed.",
       "solution": [
         "Part A — Webhook: Zoho Inventory > Settings > Automation > Workflow Actions > Webhooks > + New Webhook.",
@@ -1531,10 +1532,11 @@ export const KB = {
         "Review default JSON payload (Content-Type: application/json), Save.",
         "Part B — Workflow Rule: Settings > Automation > Workflow Rules > + New. Module=Invoice, Name=BillFree.",
         "Execution: Workflow Type=Event Based; Action Type=Created or Edited; Execute when any field is updated; Execute when record is 'Edited for the first time' (fires once, prevents duplicates).",
-        "Criteria (1 AND 2): Invoice# is Invoice#; Status is Paid. The 'Status is Paid' criterion is essential — without it BillFree fires on every edit including drafts.",
+        "Criteria: ONLY \"Status is Paid\". Do NOT add an \"Invoice# is Invoice#\" line - it is false for every real invoice, and with AND the whole criteria never matches, so the rule never fires on its own (manual Execute still works because it skips the criteria). Field-verified Dec 2026 on Zoho ERP: the rule started firing automatically only after that line was removed. The \"Status is Paid\" criterion is essential - without it BillFree fires on every edit including drafts. Check the execution condition too: \"Any field is updated\" re-fires the rule on every edit of a Paid invoice (a duplicate bill can reach the customer) - if Zoho offers \"specific field (Status) updated\" or \"only once\", use it.",
         "Immediate Action: Add Actions > Webhooks > select 'BillFree Integration' > Associate.",
         "Save the rule; status shows Active.",
-        "Test: create invoice (Draft) > mark Paid > webhook fires > customer gets WhatsApp+SMS. Verify via Settings > Workflow Logs."
+        "Test: create invoice (Draft) > mark Paid > webhook fires > customer gets WhatsApp+SMS. Verify via Settings > Workflow Logs.",
+        "No mobile number in the BillFree bill although the webhook fired? Check the payload - see zoho-phone-missing. Rule never fires but manual Execute works (response code 200) -> criteria / Workflow Logs, see step 7."
       ],
       "tags": [
         "zoho",
@@ -1542,7 +1544,11 @@ export const KB = {
         "webhook",
         "workflow",
         "auth_token",
-        "paid"
+        "paid",
+        "zoho erp",
+        "manual execute works",
+        "not triggering automatically",
+        "workflow rule not firing"
       ],
       "level": "L1",
       "images": [
@@ -1591,10 +1597,11 @@ export const KB = {
           "caption": ""
         }
       ],
-      "last_verified": "2026-05",
+      "last_verified": "2026-12",
       "visibility": "public",
       "related": [
-        "api-flow"
+        "api-flow",
+        "zoho-phone-missing"
       ]
     },
     {
@@ -2784,7 +2791,8 @@ export const KB = {
       "related": [
         "ci-print-crash",
         "appendix-glossary",
-        "ci-403-network-block"
+        "ci-403-network-block",
+        "zoho-phone-missing"
       ]
     },
     {
@@ -3155,7 +3163,7 @@ export const KB = {
         "Run the web POS in Firefox (Gecko). Chrome, Edge, Brave and Opera all share the Chromium engine and rasterize -> non-parseable. Firefox is the only engine that emits parseable text XPS.",
         "For a fleet of merchants, standardise on Firefox ESR (slow release channel) so a browser update cannot silently change print output and break parsing everywhere at once.",
         "Print one bill in Firefox to the BillFree printer, capture the sample XPS, and map the parsing rules (Mobile, Amount, Date, Customer Name) in the merchant config. The mobile number should now auto-pick.",
-        "If the output still has no selectable text even in Firefox, the POS itself is emitting an image. The POS developers must print text, not a bitmap, with the mobile number on a consistent labeled line (e.g. 'Mobile: 9805376500'). Hand them the developer spec: https://claude.ai/code/artifact/a7c20b88-3aa2-4647-b8d6-eedbf1b17783",
+        "If the output still has no selectable text even in Firefox, the POS itself is emitting an image. The POS developers must print text, not a bitmap, with the mobile number on a consistent labeled line (e.g. 'Mobile: 98XXXXXXXX'). Hand them the developer spec: https://claude.ai/code/artifact/a7c20b88-3aa2-4647-b8d6-eedbf1b17783",
         "Do NOT use Tor or privacy-hardened forks (LibreWolf, Mullvad) for a POS - they are Firefox-based (no benefit) and their hardening / slow network breaks web apps.",
         "A black bar or A4 whitespace in the LOCAL capture preview is normal and preview-only - see ci-blackbar-preview. The customer bill is clean."
       ],
@@ -3856,6 +3864,53 @@ export const KB = {
         "setup-universal",
         "setup-config-popup",
         "onboarding"
+      ]
+    },
+    {
+      "id": "zoho-phone-missing",
+      "category": "API Integration",
+      "system": "Zoho",
+      "type": "error",
+      "symptom": "Zoho webhook fires and the invoice reaches BillFree, but the customer's mobile number is missing - in the webhook payload contact_persons_details (and contact_persons) is an empty array",
+      "cause": "BillFree reads the customer's number from the invoice payload that Zoho sends. In the field payload (Zoho ERP, invoice created from retail POS, Dec 2026) every field that can carry a phone was empty: contact_persons_details [], contact_persons [], contact_persons_associated [], billing_address.phone \"\", shipping_address.phone \"\", customer_default_billing_address.phone \"\", email \"\", and customer_name was a plain name with no number. So the invoice carried no number at all and BillFree has nothing to show or send to. The webhook and the workflow rule themselves were fine (they fired). In the same account some customers were saved with a 10-digit number inside the customer NAME and some with a plain name only - an observation that the number may sit in the customer NAME for POS-created customers; not confirmed.",
+      "solution": [
+        "READ THE PAYLOAD FIRST (the webhook hit): look at contact_persons_details, contact_persons, billing_address.phone, shipping_address.phone and customer_name. If all are empty / without a number, the number is not in Zoho's payload - the fix is on the Zoho data / Zoho side or in how BillFree reads it, not in the webhook URL or the rule.",
+        "FIND WHERE THE NUMBER IS STORED: in Zoho open the invoice's customer (customer_id and contact_number are in the payload) and check: the customer's own phone / mobile fields, a Contact Person with a Mobile, the billing address phone, or only inside the customer name.",
+        "QUICK TEST (field idea, not yet verified): add a Contact Person with a Mobile number to a test customer (or fill the billing address phone), create a NEW invoice and mark it Paid, then look at the new webhook hit. If contact_persons_details now holds the mobile, the problem is where the number is entered - the customer must be saved with a contact person mobile. If a number saved only in the customer's own phone field never appears, say so to Zoho (next step).",
+        "ASK ZOHO SUPPORT: \"For invoices created from Zoho POS (sales_channel = retail_pos) the webhook payload has contact_persons_details = [] and no phone anywhere. Where does Zoho POS store the customer's mobile number, and how can it be included in the invoice webhook payload?\" Attach the payload with auth_token and invoice_url removed.",
+        "IF THE NUMBER IS IN THE CUSTOMER NAME: ask BillFree dev / L2 to extract a 10-digit number from customer_name when contact_persons_details is empty (a rule on the BillFree side).",
+        "OTHER OPTIONS (need dev work, none tested): a Zoho custom function (Deluge) instead of the plain webhook - it fetches the customer by customer_id and posts the invoice plus the phone to the BillFree endpoint; or BillFree backend calls the Zoho API with customer_id (needs the merchant's Zoho authorization).",
+        "VERIFY: a new Paid invoice for a customer with a number -> the payload contains the mobile -> the bill appears in BillFree under that mobile -> the customer gets the WhatsApp. Also test a customer WITHOUT a number: BillFree should not send to a wrong number.",
+        "SECURITY: before sharing any payload outside BillFree remove auth_token (merchant's key to send bills) and invoice_url (secure payment link), and mask customer names / numbers when possible."
+      ],
+      "tags": [
+        "zoho",
+        "zoho erp",
+        "zoho books",
+        "zoho pos",
+        "retail pos",
+        "webhook",
+        "payload",
+        "contact_persons_details",
+        "contact persons",
+        "empty array",
+        "mobile number missing",
+        "phone number missing",
+        "customer phone",
+        "customer mobile",
+        "no mobile",
+        "billing address phone",
+        "customer name",
+        "webhook hit"
+      ],
+      "level": "L2",
+      "images": [],
+      "last_verified": "2026-12",
+      "visibility": "public",
+      "related": [
+        "zoho-api",
+        "api-flow",
+        "appendix-escalation"
       ]
     }
   ],

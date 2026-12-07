@@ -420,6 +420,24 @@
       "expect": [
         "universal-multi-store"
       ]
+    },
+    {
+      "q": "zoho webhook works but customer mobile number missing contact_persons_details empty array",
+      "expect": [
+        "zoho-phone-missing"
+      ]
+    },
+    {
+      "q": "zoho pos invoice payload no phone number billfree not getting customer mobile",
+      "expect": [
+        "zoho-phone-missing"
+      ]
+    },
+    {
+      "q": "zoho workflow rule not triggering automatically manual execute works invoice is invoice criteria",
+      "expect": [
+        "zoho-api"
+      ]
     }
   ]
 }
