@@ -450,6 +450,12 @@
       "expect": [
         "ci-mobile-lines-shift"
       ]
+    },
+    {
+      "q": "net amount sometimes fetched sometimes not value above or below label by card by cash",
+      "expect": [
+        "ci-amount-parsing"
+      ]
     }
   ]
 }
