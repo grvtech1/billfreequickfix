@@ -3776,14 +3776,16 @@ export const KB = {
       "system": "Tally",
       "type": "setup",
       "symptom": "Tally API integration: one merchant runs several companies (or godowns / invoice series) in the same Tally and each branch's digital bills must go to its OWN MID and be delivered under that branch's name - how to set it up (HO / parent MID, Store Identifier, Has Multiple Companies, Company Name Keyword)",
-      "cause": "By default every bill from one Tally goes to the single MID configured. For a multi-branch merchant, BillFree has to tell the branches apart from something in the bill and match it to a MID. Field practice (Dec 2026): create one MID per branch, map them under the merchant's HO / parent MID, and in the backend POS Selection of the HO set Has Multiple Companies = Yes and put the branch identifiers in Company Name Keyword; in Tally the BillFree Configuration screen decides WHICH value is used to separate the branches (Store Identifier). The bill is then added to that branch's MID and delivered with that branch's name. The same backend field (Company Name Keyword) is also used for Universal setups, where the identifier is fetched by a parsing rule instead of Tally's Store Identifier - see universal-multi-store.",
+      "cause": "By default every bill from one Tally goes to the single MID configured. For a multi-branch merchant, BillFree has to tell the branches apart from something in the bill and match it to a MID. Field practice (Dec 2026): create one MID per branch, map them under the merchant's HO / parent MID, and in the backend POS Selection set Has Multiple Companies = Yes on the HO / parent MID, and put each branch's own identifier in Company Name Keyword of that actual merchant (branch) MID; in Tally the BillFree Configuration screen decides WHICH value is used to separate the branches (Store Identifier). The bill is then added to that branch's MID and delivered with that branch's name. The same backend field (Company Name Keyword) is also used for Universal setups, where the identifier is fetched by a parsing rule instead of Tally's Store Identifier - see universal-multi-store.",
       "solution": [
         "DECIDE HOW THE BRANCHES DIFFER in Tally - this is the Store Identifier. The Tally BillFree Configuration screen offers: Not Applicable (single store - default), Company Name (each branch is a separate company in the same Tally), Godown Name (branches are godowns of one company), Invoice Number (branches are told apart by the invoice number / series).",
-        "BACKEND - MIDS: create one MID for each branch and map them all under the merchant's HO / parent MID (the exact backend screen for the mapping was not captured - add it here when seen). Keep a list: branch name -> MID.",
-        "BACKEND - HO MID, POS Selection screen: System Used = Tally; Has Multiple Companies = Yes (dropdown Yes / No); in Company Name Keyword enter the identifying text of the branches, several values separated by || (the field itself says \"separate using ||\"). Custom Store Tag/Key is a similar field (also separated by ||) - its exact use is not confirmed yet. Exact Match Company Name (Yes / No) and Send W/O Mobile no. bill (Yes / No) are on the same screen. CONFIRMED (Dec 2026): Has Multiple Companies = Yes is set on the HO / parent MID.",
-        "TALLY: Go To > BillFree Configuration (screen titled Configuration). Set Store Identifier to the option chosen in step 1 (Company Name / Godown Name / Invoice Number). The other settings on that screen (Discount Ledger, Page Size and Orientation for Sales and POS, Show Ledger In POS, Show BillFree Pop-up?, Collect Profile?) are unrelated to the branch split. Press Enter / Accept to save.",
+        "BACKEND - MIDS: create a Parent ID (called the HO ID) for the merchant and one MID for each branch, and map every branch MID to that Parent ID (the exact backend screen for the mapping was not captured - add it here when seen). Keep a list: branch name -> MID -> its exact Company Name / Godown Name / invoice series.",
+        "BACKEND - HO / PARENT MID, POS Selection screen: System Used = Tally and Has Multiple Companies = Yes (it is No by default). CONFIRMED (Dec 2026): this Yes is set on the HO / parent MID.",
+        "BACKEND - EACH ACTUAL MERCHANT (BRANCH) MID, same POS Selection screen: in Company Name Keyword enter THAT branch's own Store Identifier value, copied exactly from Tally - the company name, the godown name or the invoice number text, whichever option you use in Tally. If one branch has more than one value, separate them with || (the field itself says \"separate using ||\"). CONFIRMED (Dec 2026): the keyword goes on the actual merchant MID, not on the HO MID.",
+        "TALLY LOGIN: Gateway of Tally > BillFree > 1 : Login - log in with the HO / Parent ID, not with a branch MID. CONFIRMED (Dec 2026): the integration is set up once with the HO / Parent ID, and each bill is then sent under its actual branch MID and that branch's name, using the Store Identifier match.",
+        "TALLY: Gateway of Tally > BillFree > 2 : Configuration (menu 'Billfree Integration'). Set Store Identifier to the option chosen in step 1 (Company Name / Godown Name / Invoice Number); it is Not Applicable by default. The other settings on that screen (Discount Ledger, Page Size and Orientation for Sales and POS, Show Ledger In POS, Show BillFree Pop-up?, Collect Profile?) are unrelated to the branch split. Press Enter / Accept to save.",
         "TEST: with the TDL loaded and logged in (tally-api-tdl), save one bill from EACH branch with a test mobile number and answer Yes to the BillFree popup. Check in the backend that every bill landed in its own branch MID and that the WhatsApp message shows that branch's name - not the HO name and not another branch.",
-        "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) exactly how a keyword is matched to a child MID (which MID holds which keyword, and whether the keyword is typed on the HO or on each child); (b) what happens to a bill whose value matches no keyword (HO MID, or not sent); (c) what Exact Match Company Name = Yes / No changes (whole name must match vs part of the name); (d) what Custom Store Tag/Key is used for. Update this record with the answers.",
+        "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) for Invoice Number, whether the keyword is only the prefix / series or more; (b) what happens to a bill whose value matches no keyword (HO MID, or not sent); (c) what Exact Match Company Name = Yes / No changes (whole name must match vs part of the name); (d) what Custom Store Tag/Key is used for. Update this record with the answers.",
         "IF BILLS GO TO THE WRONG BRANCH: the Store Identifier chosen in Tally does not match what the keyword contains (e.g. Store Identifier = Company Name but the keyword is a godown name), or a keyword is spelled differently from the Tally value. Compare the exact text in Tally with the keyword, character by character. Same keyword text in two branches also mixes them."
       ],
       "tags": [
@@ -3810,10 +3812,30 @@ export const KB = {
         "pos selection",
         "separate bills",
         "bills to different mid",
-        "digital bill branch name"
+        "digital bill branch name",
+        "parent id",
+        "ho id",
+        "actual merchant"
       ],
       "level": "L2",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/tally-multi-company-1.jpg",
+          "caption": "Gateway of Tally > BillFree"
+        },
+        {
+          "src": "kb-images/tally-multi-company-2.jpg",
+          "caption": "Billfree Integration menu > 2 : Configuration"
+        },
+        {
+          "src": "kb-images/tally-multi-company-3.jpg",
+          "caption": "Store Identifier: Not Applicable / Company Name / Godown Name / Invoice Number"
+        },
+        {
+          "src": "kb-images/tally-multi-company-4.jpg",
+          "caption": "Backend POS Selection fields (sample shows System Used = Universal; choose Tally here). HO MID: Has Multiple Companies = Yes. Branch MID: Company Name Keyword."
+        }
+      ],
       "last_verified": "2026-12",
       "visibility": "public",
       "related": [
@@ -3830,15 +3852,15 @@ export const KB = {
       "system": "Universal Utility",
       "type": "setup",
       "symptom": "Universal setup: one merchant has several stores / companies / branches that print the SAME invoice format through BillFree - how to send each branch's digital bills to its own MID (HO / parent MID + Store Identifier)",
-      "cause": "With the Universal print-capture setup every PC sends its bills to the one MID entered in the BillFree Configuration. When several branches share one invoice format, nothing in the format tells BillFree which branch a bill belongs to, so a value that is unique to each branch must be configured. Field practice (Dec 2026): use the merchant's HO / parent MID with one child MID per branch, and in the Universal setup configure a Store Identifier whose value is the unique text of that organization - for example the invoice prefix or series. Because the invoice format (and so the parsing rules) is the same, only this identifier separates the branches. Clarified Dec 2026: the identifier is read from the bill by a parsing / data-fetching rule in the Universal config, and compared with the values in the backend Company Name Keyword of the HO MID (|| separated) - the same backend field the Tally API setup uses.",
+      "cause": "With the Universal print-capture setup every PC sends its bills to the one MID entered in the BillFree Configuration. When several branches share one invoice format, nothing in the format tells BillFree which branch a bill belongs to, so a value that is unique to each branch must be configured. Field practice (Dec 2026): use the merchant's HO / parent MID with one child MID per branch, and in the Universal setup configure a Store Identifier whose value is the unique text of that organization - for example the invoice prefix or series. Because the invoice format (and so the parsing rules) is the same, only this identifier separates the branches. Clarified Dec 2026: the identifier is read from the bill by a parsing / data-fetching rule in the Universal config, and compared with the values in the backend Company Name Keyword (|| separated; on each branch's own MID, as confirmed for Tally) - the same backend field the Tally API setup uses.",
       "solution": [
         "CHECK WHEN YOU NEED IT: the merchant has more than one store / company and wants each branch's bills under its own MID and its own name, and the invoice format is the same for all branches. (Tally API integration has its own setup - see tally-multi-company.)",
         "FIND THE UNIQUE VALUE per branch in the printed invoice: the invoice prefix or series (e.g. a different letter code or number series for each branch). It must be different for every branch and never appear in another branch's bills.",
         "BACKEND - MIDS: create one MID for each branch and map them under the merchant's HO / parent MID. Keep a list: branch -> MID -> unique prefix / series.",
         "UNIVERSAL CONFIG (parsing / data-fetching rules): while building the merchant's config on the server, add a rule that FETCHES the branch identifier from the bill - the invoice prefix / series text - the same way the Invoice Number rule works (Start Line Keyword, offsets, Keyword Before / After). Check it with Download Sample XPS: the fetched value must be exactly the text you will put in the backend. Which Field Name in the rule dropdown is used for this identifier was not captured - add it here when seen.",
-        "BACKEND KEYWORD (same field as Tally): on the HO MID, POS Selection screen, set Has Multiple Companies = Yes and put the unique values of the branches (invoice prefix / series) in Company Name Keyword, several values separated by ||. The bill is matched to the branch MID by comparing the value fetched by the parsing rule with these keywords. CONFIRMED (Dec 2026): Has Multiple Companies = Yes is set on the HO / parent MID.",
+        "BACKEND KEYWORD (same field as Tally): in the POS Selection screen set Has Multiple Companies = Yes on the HO MID, and put each branch's unique value (invoice prefix / series) in Company Name Keyword of that branch's own MID (several values separated by ||). The keyword on the branch MID is confirmed for the Tally setup, which uses the same field; confirm it once on a Universal merchant. The bill is matched to the branch MID by comparing the value fetched by the parsing rule with these keywords. CONFIRMED (Dec 2026): Has Multiple Companies = Yes is set on the HO / parent MID.",
         "TEST: print one bill per branch through the BillFree printer (PDF + JSON should appear in C:BillFreeData), answer the popup, and confirm in the backend that every bill landed in the right branch MID and that the WhatsApp message shows that branch's name.",
-        "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) the exact Field Name of the identifier rule in the Universal config; (b) how the fetched value is compared with Company Name Keyword (whole value vs part of it; effect of Exact Match Company Name Yes / No); (c) which MID holds which keyword (HO or each child - only Has Multiple Companies = Yes is confirmed to be on the HO); (d) what happens to a bill that matches no keyword; (e) what to do when the branches use DIFFERENT invoice formats (separate parsing rules per branch).",
+        "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) the exact Field Name of the identifier rule in the Universal config; (b) how the fetched value is compared with Company Name Keyword (whole value vs part of it; effect of Exact Match Company Name Yes / No); (c) that the keyword goes on each branch MID for Universal too, as confirmed for Tally; (d) what happens to a bill that matches no keyword; (e) what to do when the branches use DIFFERENT invoice formats (separate parsing rules per branch).",
         "IF A BILL GOES TO THE WRONG BRANCH: two branches share a prefix / series, the value was typed differently from the printed invoice (spaces, case, a leading zero), or the Universal PC is configured with the wrong MID. Compare the printed invoice number with the configured value character by character."
       ],
       "tags": [
