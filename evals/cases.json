@@ -456,6 +456,1640 @@
       "expect": [
         "ci-amount-parsing"
       ]
+    },
+    {
+      "q": "steps to install billfree universal setup",
+      "expect": [
+        "setup-universal"
+      ]
+    },
+    {
+      "q": "universal utility kaise install karte hai",
+      "expect": [
+        "setup-universal"
+      ]
+    },
+    {
+      "q": "univrsal setup",
+      "expect": [
+        "setup-universal"
+      ]
+    },
+    {
+      "q": "how bill goes from billing software to whatsapp",
+      "expect": [
+        "setup-flow"
+      ]
+    },
+    {
+      "q": "digital bill customer tak kaise pahunchta hai",
+      "expect": [
+        "setup-flow"
+      ]
+    },
+    {
+      "q": "bill flow",
+      "expect": [
+        "setup-flow"
+      ]
+    },
+    {
+      "q": "what to fill in configuration window",
+      "expect": [
+        "setup-config-popup"
+      ]
+    },
+    {
+      "q": "config popup me forward print kaise set kare",
+      "expect": [
+        "setup-config-popup"
+      ]
+    },
+    {
+      "q": "config settng",
+      "expect": [
+        "setup-config-popup"
+      ]
+    },
+    {
+      "q": "how to check if printing is xps or dmp",
+      "expect": [
+        "setup-printing-types"
+      ]
+    },
+    {
+      "q": "pdf text select nahi hota, konsa printing type",
+      "expect": [
+        "setup-printing-types"
+      ]
+    },
+    {
+      "q": "xps vs dmp",
+      "expect": [
+        "setup-printing-types"
+      ]
+    },
+    {
+      "q": "difference between send and send plus print",
+      "expect": [
+        "popup-delivery-options"
+      ]
+    },
+    {
+      "q": "popup me print only ka matlab kya hai",
+      "expect": [
+        "popup-delivery-options"
+      ]
+    },
+    {
+      "q": "popup optons",
+      "expect": [
+        "popup-delivery-options"
+      ]
+    },
+    {
+      "q": "which billfree folder stores what files",
+      "expect": [
+        "setup-directory"
+      ]
+    },
+    {
+      "q": "billfree folder me kya kya hota hai",
+      "expect": [
+        "setup-directory"
+      ]
+    },
+    {
+      "q": "billfree folder",
+      "expect": [
+        "setup-directory"
+      ]
+    },
+    {
+      "q": "new merchant registration requirements",
+      "expect": [
+        "onboarding"
+      ]
+    },
+    {
+      "q": "naya merchant register kaise kare",
+      "expect": [
+        "onboarding"
+      ]
+    },
+    {
+      "q": "merchnt onboarding",
+      "expect": [
+        "onboarding"
+      ]
+    },
+    {
+      "q": "choose billfree printer in busy software",
+      "expect": [
+        "busy-select-printer"
+      ]
+    },
+    {
+      "q": "busy me billfree printer kaise select kare",
+      "expect": [
+        "busy-select-printer"
+      ]
+    },
+    {
+      "q": "busy printr",
+      "expect": [
+        "busy-select-printer"
+      ]
+    },
+    {
+      "q": "busy a5 bill printing wrong",
+      "expect": [
+        "busy-a5"
+      ]
+    },
+    {
+      "q": "busy me A5 print galat aa raha",
+      "expect": [
+        "busy-a5"
+      ]
+    },
+    {
+      "q": "busy a5",
+      "expect": [
+        "busy-a5"
+      ]
+    },
+    {
+      "q": "busy thermal 3 inch digital bill size wrong",
+      "expect": [
+        "busy-3inch"
+      ]
+    },
+    {
+      "q": "busy ka 3 inch bill size galat",
+      "expect": [
+        "busy-3inch"
+      ]
+    },
+    {
+      "q": "busy 3inch",
+      "expect": [
+        "busy-3inch"
+      ]
+    },
+    {
+      "q": "busy invoice border and content on separate pages",
+      "expect": [
+        "busy-twopage"
+      ]
+    },
+    {
+      "q": "busy me bill aur border alag page",
+      "expect": [
+        "busy-twopage"
+      ]
+    },
+    {
+      "q": "busy 2 pge",
+      "expect": [
+        "busy-twopage"
+      ]
+    },
+    {
+      "q": "need mobile number option on busy invoice",
+      "expect": [
+        "busy-mobile-field"
+      ]
+    },
+    {
+      "q": "busy standard format me mobile no kaise add kare",
+      "expect": [
+        "busy-mobile-field"
+      ]
+    },
+    {
+      "q": "busy mobile feild",
+      "expect": [
+        "busy-mobile-field"
+      ]
+    },
+    {
+      "q": "connect busy with gmail for sending bills",
+      "expect": [
+        "busy-email"
+      ]
+    },
+    {
+      "q": "busy email integration kaise kare",
+      "expect": [
+        "busy-email"
+      ]
+    },
+    {
+      "q": "busy gmial",
+      "expect": [
+        "busy-email"
+      ]
+    },
+    {
+      "q": "add customer mobile field in tally",
+      "expect": [
+        "tally-mobile-tdl"
+      ]
+    },
+    {
+      "q": "tally me mobile no tdl se lagana hai",
+      "expect": [
+        "tally-mobile-tdl"
+      ]
+    },
+    {
+      "q": "taly mobile no",
+      "expect": [
+        "tally-mobile-tdl"
+      ]
+    },
+    {
+      "q": "set billfree printer in tally",
+      "expect": [
+        "tally-select-printer"
+      ]
+    },
+    {
+      "q": "tally me printer billfree wala kaise chune",
+      "expect": [
+        "tally-select-printer"
+      ]
+    },
+    {
+      "q": "tally printr",
+      "expect": [
+        "tally-select-printer"
+      ]
+    },
+    {
+      "q": "set up billtransfer in tally",
+      "expect": [
+        "tally-billtransfer"
+      ]
+    },
+    {
+      "q": "tally billtransfer utility kaise install kare",
+      "expect": [
+        "tally-billtransfer"
+      ]
+    },
+    {
+      "q": "bill transfr",
+      "expect": [
+        "tally-billtransfer"
+      ]
+    },
+    {
+      "q": "integrate tally through api plugin",
+      "expect": [
+        "tally-api-tdl"
+      ]
+    },
+    {
+      "q": "tally api wali tcp file kaise configure kare",
+      "expect": [
+        "tally-api-tdl"
+      ]
+    },
+    {
+      "q": "tally api tdl",
+      "expect": [
+        "tally-api-tdl"
+      ]
+    },
+    {
+      "q": "choose billfree printer in gofrugal",
+      "expect": [
+        "gofrugal-select-printer"
+      ]
+    },
+    {
+      "q": "go frugal me printer kaise select kare",
+      "expect": [
+        "gofrugal-select-printer",
+        "gofrugal2-select"
+      ]
+    },
+    {
+      "q": "gofrugl printer",
+      "expect": [
+        "gofrugal-select-printer",
+        "gofrugal2-select"
+      ]
+    },
+    {
+      "q": "gofrugal thermal bill coming very long",
+      "expect": [
+        "gofrugal-thermal"
+      ]
+    },
+    {
+      "q": "gofrugal me lamba bill thermal printer pe dikkat",
+      "expect": [
+        "gofrugal-thermal"
+      ]
+    },
+    {
+      "q": "gofrugal thermel",
+      "expect": [
+        "gofrugal-thermal"
+      ]
+    },
+    {
+      "q": "change printer while reprinting from gofrugal bill list",
+      "expect": [
+        "gofrugal2-select"
+      ]
+    },
+    {
+      "q": "gofrugal me purana bill reprint karke printer badalna hai",
+      "expect": [
+        "gofrugal2-select"
+      ]
+    },
+    {
+      "q": "gofrugal reprint",
+      "expect": [
+        "gofrugal2-select"
+      ]
+    },
+    {
+      "q": "marg printer setup with lpt1",
+      "expect": [
+        "marg-config"
+      ]
+    },
+    {
+      "q": "marg me LPT1 yes karke configure kaise kare",
+      "expect": [
+        "marg-config"
+      ]
+    },
+    {
+      "q": "marg confg",
+      "expect": [
+        "marg-config"
+      ]
+    },
+    {
+      "q": "marg thermal receipt left side getting cut",
+      "expect": [
+        "marg-leftcut"
+      ]
+    },
+    {
+      "q": "marg cash memo left se kat raha hai",
+      "expect": [
+        "marg-leftcut"
+      ]
+    },
+    {
+      "q": "marg left cut",
+      "expect": [
+        "marg-leftcut"
+      ]
+    },
+    {
+      "q": "marg digital bill coming A4 not 3 inch",
+      "expect": [
+        "marg-a4instead3"
+      ]
+    },
+    {
+      "q": "marg ka 3 inch bill A4 ban raha",
+      "expect": [
+        "marg-a4instead3"
+      ]
+    },
+    {
+      "q": "marg a4 aarha",
+      "expect": [
+        "marg-a4instead3"
+      ]
+    },
+    {
+      "q": "activate billfree inside marg erp with auth key",
+      "expect": [
+        "marg-api"
+      ]
+    },
+    {
+      "q": "marg me self designed report se billfree chalu",
+      "expect": [
+        "marg-api"
+      ]
+    },
+    {
+      "q": "marg intgration",
+      "expect": [
+        "marg-api",
+        "marg-config"
+      ]
+    },
+    {
+      "q": "choose printer in zorder",
+      "expect": [
+        "zorder-select"
+      ]
+    },
+    {
+      "q": "zorder me billfree printer kaise set kare",
+      "expect": [
+        "zorder-select"
+      ]
+    },
+    {
+      "q": "zoder printer",
+      "expect": [
+        "zorder-select"
+      ]
+    },
+    {
+      "q": "set billfree printer in shopper",
+      "expect": [
+        "shopper-select"
+      ]
+    },
+    {
+      "q": "shopper software me printer kaise badle",
+      "expect": [
+        "shopper-select"
+      ]
+    },
+    {
+      "q": "shoper printr",
+      "expect": [
+        "shopper-select"
+      ]
+    },
+    {
+      "q": "change printer in logics erp",
+      "expect": [
+        "logics-select"
+      ]
+    },
+    {
+      "q": "logics me billfree printer select karna hai",
+      "expect": [
+        "logics-select"
+      ]
+    },
+    {
+      "q": "logics printer",
+      "expect": [
+        "logics-select"
+      ]
+    },
+    {
+      "q": "wizapp crystal report format first time setup",
+      "expect": [
+        "wizapp-phase1"
+      ]
+    },
+    {
+      "q": "wizapp me printer ke liye crystal report setup",
+      "expect": [
+        "wizapp-phase1"
+      ]
+    },
+    {
+      "q": "wizap setup",
+      "expect": [
+        "wizapp-phase1"
+      ]
+    },
+    {
+      "q": "wizapp bill format is rdlc, add rpt manually",
+      "expect": [
+        "wizapp-phase2"
+      ]
+    },
+    {
+      "q": "wizapp me rpt file manually kaise add kare",
+      "expect": [
+        "wizapp-phase2"
+      ]
+    },
+    {
+      "q": "wizapp rdlc",
+      "expect": [
+        "wizapp-phase2"
+      ]
+    },
+    {
+      "q": "set billfree printer in drishti",
+      "expect": [
+        "drishti-select"
+      ]
+    },
+    {
+      "q": "drishti me printer kaise select karte hai",
+      "expect": [
+        "drishti-select"
+      ]
+    },
+    {
+      "q": "drishty printer",
+      "expect": [
+        "drishti-select"
+      ]
+    },
+    {
+      "q": "choose billfree printer in monark",
+      "expect": [
+        "monark-select"
+      ]
+    },
+    {
+      "q": "monark software me printer set karna hai",
+      "expect": [
+        "monark-select"
+      ]
+    },
+    {
+      "q": "monark printr",
+      "expect": [
+        "monark-select"
+      ]
+    },
+    {
+      "q": "is eshopaid using windows or dos printing",
+      "expect": [
+        "eshopaid-identify"
+      ]
+    },
+    {
+      "q": "wondersoft me win print hai ya dos",
+      "expect": [
+        "eshopaid-identify"
+      ]
+    },
+    {
+      "q": "eshopaid dos",
+      "expect": [
+        "eshopaid-identify"
+      ]
+    },
+    {
+      "q": "select billfree printer in eshopaid windows mode",
+      "expect": [
+        "eshopaid-windows"
+      ]
+    },
+    {
+      "q": "eshopaid windows printing me billfree printer kaise lagaye",
+      "expect": [
+        "eshopaid-windows"
+      ]
+    },
+    {
+      "q": "eshopiad printer",
+      "expect": [
+        "eshopaid-windows"
+      ]
+    },
+    {
+      "q": "change printer in acme billing",
+      "expect": [
+        "acme-printer"
+      ]
+    },
+    {
+      "q": "acme me document printing format se printer kaise badle",
+      "expect": [
+        "acme-printer"
+      ]
+    },
+    {
+      "q": "acme printr",
+      "expect": [
+        "acme-printer"
+      ]
+    },
+    {
+      "q": "arnon pos printer and custom template setup",
+      "expect": [
+        "arnon-printer"
+      ]
+    },
+    {
+      "q": "arnon me apna template aur printer set karna",
+      "expect": [
+        "arnon-printer"
+      ]
+    },
+    {
+      "q": "arnon templet",
+      "expect": [
+        "arnon-printer"
+      ]
+    },
+    {
+      "q": "how api integration works without installing anything",
+      "expect": [
+        "api-flow"
+      ]
+    },
+    {
+      "q": "api integration me data kaise jata hai billfree ko",
+      "expect": [
+        "api-flow"
+      ]
+    },
+    {
+      "q": "api flow",
+      "expect": [
+        "api-flow"
+      ]
+    },
+    {
+      "q": "connect zoho inventory with billfree",
+      "expect": [
+        "zoho-api"
+      ]
+    },
+    {
+      "q": "zoho ka webhook aur workflow rule kaise banaye",
+      "expect": [
+        "zoho-api"
+      ]
+    },
+    {
+      "q": "zoho intgration",
+      "expect": [
+        "zoho-api"
+      ]
+    },
+    {
+      "q": "integrate quickbill and set discount",
+      "expect": [
+        "quickbill-api"
+      ]
+    },
+    {
+      "q": "quickbill ko billfree se kaise jode",
+      "expect": [
+        "quickbill-api"
+      ]
+    },
+    {
+      "q": "quikbill api",
+      "expect": [
+        "quickbill-api"
+      ]
+    },
+    {
+      "q": "genesys integration using auth token",
+      "expect": [
+        "genesys-api"
+      ]
+    },
+    {
+      "q": "genesys ka api integration kaise kare",
+      "expect": [
+        "genesys-api"
+      ]
+    },
+    {
+      "q": "genesis api",
+      "expect": [
+        "genesys-api"
+      ]
+    },
+    {
+      "q": "connect petpooja restaurant software",
+      "expect": [
+        "petpooja-api"
+      ]
+    },
+    {
+      "q": "petpooja integration karna hai",
+      "expect": [
+        "petpooja-api"
+      ]
+    },
+    {
+      "q": "petpuja",
+      "expect": [
+        "petpooja-api"
+      ]
+    },
+    {
+      "q": "install busy add-on dll",
+      "expect": [
+        "busy-api-install"
+      ]
+    },
+    {
+      "q": "busy ka api addon kaise install kare",
+      "expect": [
+        "busy-api-install"
+      ]
+    },
+    {
+      "q": "busy addon instal",
+      "expect": [
+        "busy-api-install"
+      ]
+    },
+    {
+      "q": "busy custom validation lost after addon install",
+      "expect": [
+        "busy-api-bcd"
+      ]
+    },
+    {
+      "q": "busy me BillFree.bcd restore kaise kare",
+      "expect": [
+        "busy-api-bcd"
+      ]
+    },
+    {
+      "q": "busy bcd",
+      "expect": [
+        "busy-api-bcd"
+      ]
+    },
+    {
+      "q": "busy separate billing shipping details for mobile number",
+      "expect": [
+        "busy-api-billship"
+      ]
+    },
+    {
+      "q": "busy api me billing shipping alag enable karna hai",
+      "expect": [
+        "busy-api-billship"
+      ]
+    },
+    {
+      "q": "busy biling shipping",
+      "expect": [
+        "busy-api-billship"
+      ]
+    },
+    {
+      "q": "trigger billfree only for some busy stores",
+      "expect": [
+        "busy-api-vsg"
+      ]
+    },
+    {
+      "q": "busy me multiple store ke liye voucher series",
+      "expect": [
+        "busy-api-vsg"
+      ]
+    },
+    {
+      "q": "voucher seris",
+      "expect": [
+        "busy-api-vsg"
+      ]
+    },
+    {
+      "q": "busy addon final configuration screen",
+      "expect": [
+        "busy-api-config"
+      ]
+    },
+    {
+      "q": "busy add-on install ke baad configuration kaise kare",
+      "expect": [
+        "busy-api-config"
+      ]
+    },
+    {
+      "q": "busy addon config",
+      "expect": [
+        "busy-api-config"
+      ]
+    },
+    {
+      "q": "apply customer reward discount in busy bill",
+      "expect": [
+        "busy-api-discount"
+      ]
+    },
+    {
+      "q": "busy me billing ke time billfree discount kaise lagaye",
+      "expect": [
+        "busy-api-discount"
+      ]
+    },
+    {
+      "q": "busy discont",
+      "expect": [
+        "busy-api-discount"
+      ]
+    },
+    {
+      "q": "busy send digital bill and give loyalty points",
+      "expect": [
+        "busy-api-digitalbill"
+      ]
+    },
+    {
+      "q": "busy api se whatsapp bill aur reward process",
+      "expect": [
+        "busy-api-digitalbill"
+      ]
+    },
+    {
+      "q": "busy loyalty",
+      "expect": [
+        "busy-api-digitalbill"
+      ]
+    },
+    {
+      "q": "dotnet install error on windows 7",
+      "expect": [
+        "ci-net7"
+      ]
+    },
+    {
+      "q": "windows 7 me .net framework install fail ho raha",
+      "expect": [
+        "ci-net7"
+      ]
+    },
+    {
+      "q": "0xc8000222",
+      "expect": [
+        "ci-net7"
+      ]
+    },
+    {
+      "q": "billfree installer not completing",
+      "expect": [
+        "ci-util-install"
+      ]
+    },
+    {
+      "q": "utility setup ke beech me installation interrupted",
+      "expect": [
+        "ci-util-install"
+      ]
+    },
+    {
+      "q": "utility instal fail",
+      "expect": [
+        "ci-util-install"
+      ]
+    },
+    {
+      "q": "virtual printer not getting installed on system",
+      "expect": [
+        "ci-printer-install"
+      ]
+    },
+    {
+      "q": "billfree printer install nahi ho raha",
+      "expect": [
+        "ci-printer-install"
+      ]
+    },
+    {
+      "q": "printr install fail",
+      "expect": [
+        "ci-printer-install"
+      ]
+    },
+    {
+      "q": "printer properties showing data area too small error",
+      "expect": [
+        "ci-printer-props"
+      ]
+    },
+    {
+      "q": "printer properties khul nahi rahi, system call wala error",
+      "expect": [
+        "ci-printer-props"
+      ]
+    },
+    {
+      "q": "data area small",
+      "expect": [
+        "ci-printer-props"
+      ]
+    },
+    {
+      "q": "cash drawer stopped opening after billfree",
+      "expect": [
+        "ci-cash-drawer"
+      ]
+    },
+    {
+      "q": "billfree lagane ke baad galla nahi khul raha",
+      "expect": [
+        "ci-cash-drawer"
+      ]
+    },
+    {
+      "q": "cash drawr",
+      "expect": [
+        "ci-cash-drawer"
+      ]
+    },
+    {
+      "q": "A4 format on A5 paper prints cut through billfree",
+      "expect": [
+        "ci-pagesize-a4a5"
+      ]
+    },
+    {
+      "q": "A4 bill A5 paper pe bigad raha hai",
+      "expect": [
+        "ci-pagesize-a4a5"
+      ]
+    },
+    {
+      "q": "a4 on a5 paper",
+      "expect": [
+        "ci-pagesize-a4a5"
+      ]
+    },
+    {
+      "q": "A5 invoice rotated or clipped through billfree printer",
+      "expect": [
+        "ci-pagesize-a5"
+      ]
+    },
+    {
+      "q": "A5 bill billfree se kata hua aa raha",
+      "expect": [
+        "ci-pagesize-a5"
+      ]
+    },
+    {
+      "q": "a5 pritn issue",
+      "expect": [
+        "ci-pagesize-a5",
+        "ci-pagesize-a4a5"
+      ]
+    },
+    {
+      "q": "last lines missing at bottom of printout",
+      "expect": [
+        "ci-print-cutoff"
+      ]
+    },
+    {
+      "q": "bill ka neeche wala hissa kat jata hai",
+      "expect": [
+        "ci-print-cutoff"
+      ]
+    },
+    {
+      "q": "botom cut",
+      "expect": [
+        "ci-print-cutoff"
+      ]
+    },
+    {
+      "q": "cannot set printer, getting 709 error",
+      "expect": [
+        "ci-0x709"
+      ]
+    },
+    {
+      "q": "printer set karte waqt 0x00000709 error aa raha",
+      "expect": [
+        "ci-0x709"
+      ]
+    },
+    {
+      "q": "error 709",
+      "expect": [
+        "ci-0x709"
+      ]
+    },
+    {
+      "q": "bills stuck in data folder, not uploading",
+      "expect": [
+        "ci-notdeliver-nodata"
+      ]
+    },
+    {
+      "q": "data folder se bill upload nahi ho rahe",
+      "expect": [
+        "ci-notdeliver-nodata",
+        "ci-403-network-block"
+      ]
+    },
+    {
+      "q": "not uplaoding",
+      "expect": [
+        "ci-notdeliver-nodata",
+        "ci-403-network-block"
+      ]
+    },
+    {
+      "q": "bills upload fine but customer gets nothing",
+      "expect": [
+        "ci-notdeliver-data"
+      ]
+    },
+    {
+      "q": "server pe bill gaya, customer ko nahi mila",
+      "expect": [
+        "ci-notdeliver-data"
+      ]
+    },
+    {
+      "q": "uploaded not delivrd",
+      "expect": [
+        "ci-notdeliver-data"
+      ]
+    },
+    {
+      "q": "nothing pops up after saving the bill",
+      "expect": [
+        "ci-popup-missing"
+      ]
+    },
+    {
+      "q": "bill save karne pe billfree popup nahi aa raha",
+      "expect": [
+        "ci-popup-missing"
+      ]
+    },
+    {
+      "q": "popup nhi aara",
+      "expect": [
+        "ci-popup-missing"
+      ]
+    },
+    {
+      "q": "chrome web billing digital bill turns portrait",
+      "expect": [
+        "ci-a5-portrait"
+      ]
+    },
+    {
+      "q": "web pos me landscape bill portrait aa raha",
+      "expect": [
+        "ci-a5-portrait"
+      ]
+    },
+    {
+      "q": "a5 potrait",
+      "expect": [
+        "ci-a5-portrait"
+      ]
+    },
+    {
+      "q": "forward print not coming out on MFP",
+      "expect": [
+        "ci-mfp-noprint"
+      ]
+    },
+    {
+      "q": "MFP printer pe print nahi nikal raha",
+      "expect": [
+        "ci-mfp-noprint"
+      ]
+    },
+    {
+      "q": "mfp not printng",
+      "expect": [
+        "ci-mfp-noprint"
+      ]
+    },
+    {
+      "q": "3 inch bill right side getting chopped",
+      "expect": [
+        "ci-rightcut"
+      ]
+    },
+    {
+      "q": "thermal print right side se kat raha hai",
+      "expect": [
+        "ci-rightcut"
+      ]
+    },
+    {
+      "q": "right cut",
+      "expect": [
+        "ci-rightcut"
+      ]
+    },
+    {
+      "q": "popup window looks cut off due to screen zoom",
+      "expect": [
+        "ci-scaling"
+      ]
+    },
+    {
+      "q": "billfree popup aadha dikh raha, display 150%",
+      "expect": [
+        "ci-scaling"
+      ]
+    },
+    {
+      "q": "popup scalling",
+      "expect": [
+        "ci-scaling"
+      ]
+    },
+    {
+      "q": "billfree printer not showing in remote desktop session",
+      "expect": [
+        "ci-rdp"
+      ]
+    },
+    {
+      "q": "RDP server pe printer redirect nahi ho raha",
+      "expect": [
+        "ci-rdp"
+      ]
+    },
+    {
+      "q": "rdp 0kb",
+      "expect": [
+        "ci-rdp"
+      ]
+    },
+    {
+      "q": "when should ticket go to L2 or L3",
+      "expect": [
+        "appendix-escalation"
+      ]
+    },
+    {
+      "q": "issue L1 se aage kab escalate karna hai",
+      "expect": [
+        "appendix-escalation"
+      ]
+    },
+    {
+      "q": "escalaton",
+      "expect": [
+        "appendix-escalation"
+      ]
+    },
+    {
+      "q": "basic health checks before starting troubleshooting",
+      "expect": [
+        "appendix-checklist"
+      ]
+    },
+    {
+      "q": "troubleshoot karne se pehle kya kya check kare",
+      "expect": [
+        "appendix-checklist"
+      ]
+    },
+    {
+      "q": "checklst",
+      "expect": [
+        "appendix-checklist"
+      ]
+    },
+    {
+      "q": "meaning of terms like MID and XPS",
+      "expect": [
+        "appendix-glossary"
+      ]
+    },
+    {
+      "q": "billfree ke short forms ka matlab kya hai",
+      "expect": [
+        "appendix-glossary"
+      ]
+    },
+    {
+      "q": "glosary",
+      "expect": [
+        "appendix-glossary"
+      ]
+    },
+    {
+      "q": "UPI QR missing on customer's printed bill",
+      "expect": [
+        "ci-qr-forward-blank"
+      ]
+    },
+    {
+      "q": "forward print me QR code blank aa raha",
+      "expect": [
+        "ci-qr-forward-blank"
+      ]
+    },
+    {
+      "q": "qr blnk",
+      "expect": [
+        "ci-qr-forward-blank"
+      ]
+    },
+    {
+      "q": "tally bill captured as image, number not read",
+      "expect": [
+        "tally-bitmap-mode"
+      ]
+    },
+    {
+      "q": "tally bill photo ban ke aa raha hai",
+      "expect": [
+        "tally-bitmap-mode"
+      ]
+    },
+    {
+      "q": "tally bitmap",
+      "expect": [
+        "tally-bitmap-mode"
+      ]
+    },
+    {
+      "q": "tally digital bill header says Invoice not Tax Invoice",
+      "expect": [
+        "tally-invoice-title"
+      ]
+    },
+    {
+      "q": "tally bill pe Tax Invoice nahi likha aata",
+      "expect": [
+        "tally-invoice-title"
+      ]
+    },
+    {
+      "q": "tax invoce",
+      "expect": [
+        "tally-invoice-title"
+      ]
+    },
+    {
+      "q": "which driver to choose for billfree printer",
+      "expect": [
+        "ci-printer-driver"
+      ]
+    },
+    {
+      "q": "lambe thermal bill ka custom paper size, driver",
+      "expect": [
+        "ci-printer-driver"
+      ]
+    },
+    {
+      "q": "printer drivr",
+      "expect": [
+        "ci-printer-driver"
+      ]
+    },
+    {
+      "q": "long thermal receipt breaking into two parts",
+      "expect": [
+        "ci-longbill-split"
+      ]
+    },
+    {
+      "q": "3 inch pe lamba bill do hisso me",
+      "expect": [
+        "ci-longbill-split"
+      ]
+    },
+    {
+      "q": "long bil split",
+      "expect": [
+        "ci-longbill-split"
+      ]
+    },
+    {
+      "q": "black strip over total in bill preview",
+      "expect": [
+        "ci-blackbar-preview"
+      ]
+    },
+    {
+      "q": "preview me total pe kala patta aa raha",
+      "expect": [
+        "ci-blackbar-preview"
+      ]
+    },
+    {
+      "q": "blak bar",
+      "expect": [
+        "ci-blackbar-preview"
+      ]
+    },
+    {
+      "q": "online billing in chrome not picking mobile number",
+      "expect": [
+        "ci-webpos-parsing"
+      ]
+    },
+    {
+      "q": "browser wale POS se bill read nahi ho raha",
+      "expect": [
+        "ci-webpos-parsing"
+      ]
+    },
+    {
+      "q": "webpos chrom",
+      "expect": [
+        "ci-webpos-parsing"
+      ]
+    },
+    {
+      "q": "software closes when printing to billfree printer",
+      "expect": [
+        "ci-print-crash"
+      ]
+    },
+    {
+      "q": "billfree printer pe print dete tally band",
+      "expect": [
+        "ci-print-crash"
+      ]
+    },
+    {
+      "q": "print crsh",
+      "expect": [
+        "ci-print-crash"
+      ]
+    },
+    {
+      "q": "printout looks wrong, where to start checking",
+      "expect": [
+        "print-triage"
+      ]
+    },
+    {
+      "q": "print sahi nahi aa raha, kahan se check kare",
+      "expect": [
+        "print-triage"
+      ]
+    },
+    {
+      "q": "print problm",
+      "expect": [
+        "print-triage"
+      ]
+    },
+    {
+      "q": "billfree printer install on macbook parallels",
+      "expect": [
+        "ci-mac-windows"
+      ]
+    },
+    {
+      "q": "mac wale windows pe printer install nahi",
+      "expect": [
+        "ci-mac-windows"
+      ]
+    },
+    {
+      "q": "macbok printer",
+      "expect": [
+        "ci-mac-windows"
+      ]
+    },
+    {
+      "q": "default printer keeps changing back automatically",
+      "expect": [
+        "ci-default-printer"
+      ]
+    },
+    {
+      "q": "billfree default printer set hi nahi hota",
+      "expect": [
+        "ci-default-printer"
+      ]
+    },
+    {
+      "q": "defalt printer",
+      "expect": [
+        "ci-default-printer"
+      ]
+    },
+    {
+      "q": "tally small bill spilling to second page",
+      "expect": [
+        "tally-twopage"
+      ]
+    },
+    {
+      "q": "tally me continued to page 2 aa raha",
+      "expect": [
+        "tally-twopage"
+      ]
+    },
+    {
+      "q": "tally 2 page",
+      "expect": [
+        "tally-twopage"
+      ]
+    },
+    {
+      "q": "tally tdl added but status not loaded",
+      "expect": [
+        "tally-tdl-notloaded"
+      ]
+    },
+    {
+      "q": "tally me tcp file load nahi ho rahi",
+      "expect": [
+        "tally-tdl-notloaded"
+      ]
+    },
+    {
+      "q": "tdl not loded",
+      "expect": [
+        "tally-tdl-notloaded"
+      ]
+    },
+    {
+      "q": "wrong bill amount picked, shows MRP total",
+      "expect": [
+        "ci-amount-parsing"
+      ]
+    },
+    {
+      "q": "digital bill me net amount galat aa raha",
+      "expect": [
+        "ci-amount-parsing"
+      ]
+    },
+    {
+      "q": "amount wrng",
+      "expect": [
+        "ci-amount-parsing"
+      ]
+    },
+    {
+      "q": "logics a5 landscape bill misaligned on printer",
+      "expect": [
+        "logics-a5-landscape"
+      ]
+    },
+    {
+      "q": "logics me A5 landscape print tedha aa raha",
+      "expect": [
+        "logics-a5-landscape"
+      ]
+    },
+    {
+      "q": "logics a5",
+      "expect": [
+        "logics-a5-landscape"
+      ]
+    },
+    {
+      "q": "billfree website shows 403 forbidden at shop",
+      "expect": [
+        "ci-403-network-block"
+      ]
+    },
+    {
+      "q": "dukan wifi pe upload nahi, hotspot pe hota",
+      "expect": [
+        "ci-403-network-block"
+      ]
+    },
+    {
+      "q": "403 eror",
+      "expect": [
+        "ci-403-network-block"
+      ]
+    },
+    {
+      "q": "separate MID for each company in same tally",
+      "expect": [
+        "tally-multi-company"
+      ]
+    },
+    {
+      "q": "ek tally do company, alag MID kaise",
+      "expect": [
+        "tally-multi-company"
+      ]
+    },
+    {
+      "q": "tally multi compny",
+      "expect": [
+        "tally-multi-company"
+      ]
+    },
+    {
+      "q": "many branches same print format, route to own MID",
+      "expect": [
+        "universal-multi-store"
+      ]
+    },
+    {
+      "q": "har branch ka bill alag MID pe bhejna",
+      "expect": [
+        "universal-multi-store"
+      ]
+    },
+    {
+      "q": "multi store mid",
+      "expect": [
+        "universal-multi-store",
+        "tally-multi-company"
+      ]
+    },
+    {
+      "q": "zoho invoice reaching but customer number empty",
+      "expect": [
+        "zoho-phone-missing"
+      ]
+    },
+    {
+      "q": "zoho webhook me mobile number nahi aa raha",
+      "expect": [
+        "zoho-phone-missing"
+      ]
+    },
+    {
+      "q": "zoho no mobil",
+      "expect": [
+        "zoho-phone-missing"
+      ]
+    },
+    {
+      "q": "mobile number detected only on some bills",
+      "expect": [
+        "ci-mobile-lines-shift"
+      ]
+    },
+    {
+      "q": "mobile number kabhi pick hota kabhi nahi",
+      "expect": [
+        "ci-mobile-lines-shift"
+      ]
+    },
+    {
+      "q": "mobile sometime pik",
+      "expect": [
+        "ci-mobile-lines-shift"
+      ]
+    },
+    {
+      "q": "tally integration kaise kare",
+      "expect": [
+        "tally-api-tdl"
+      ]
+    },
+    {
+      "q": "busy integration kaise kare",
+      "expect": [
+        "busy-api-install"
+      ]
+    },
+    {
+      "q": "gofrugal integration kaise kare",
+      "expect": [
+        "gofrugal-select-printer"
+      ]
+    },
+    {
+      "q": "zoho integration kaise kare",
+      "expect": [
+        "zoho-api"
+      ]
+    },
+    {
+      "q": "petpooja integration kaise kare",
+      "expect": [
+        "petpooja-api"
+      ]
+    },
+    {
+      "q": "logics integration kaise kare",
+      "expect": [
+        "logics-select"
+      ]
+    },
+    {
+      "q": "wizapp integration kaise kare",
+      "expect": [
+        "wizapp-phase1"
+      ]
+    },
+    {
+      "q": "bill nahi ja raha",
+      "expect": [
+        "ci-notdeliver-nodata",
+        "ci-notdeliver-data"
+      ]
+    },
+    {
+      "q": "popup nahi aa raha",
+      "expect": [
+        "ci-popup-missing"
+      ]
+    },
+    {
+      "q": "universal setup",
+      "expect": [
+        "setup-universal"
+      ]
     }
   ]
 }

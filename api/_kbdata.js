@@ -10,10 +10,13 @@ export const KB = {
       "category": "Core Setup",
       "system": "Universal Utility",
       "type": "setup",
+      "title": "Install BillFree on a new PC (Universal setup)",
+      "title_hi": "Naye PC par BillFree kaise lagayein",
+      "pic": "newshop",
       "symptom": "How does the Universal Setup Utility work / how to install it",
       "cause": "The Universal Utility installs a 'BillFree' virtual printer that intercepts the POS print job, parses it via XPS, writes a PDF + JSON pair into C:\\BillFree\\Data, and uploads them to the BillFree server for WhatsApp + SMS delivery. Because it works at the Windows print layer, it integrates with ANY POS that can print an invoice — no POS-specific plugin needed.",
       "solution": [
-        "Prerequisites: complete merchant onboarding first so an ACTIVE Merchant ID (MID) exists (see onboarding). Must be a Windows PC (Windows 7, 8, 10 or 11). On Windows 7 specifically, the installer often shows a .NET Framework error — if that happens, download .NET Framework 4.5 from the same Integration Files portal page, install it, restart the PC, then run the BillFree Universal Setup again.",
+        "Prerequisites: complete merchant onboarding first so an ACTIVE Merchant ID (MID) exists (new shop: sign up at https://billfree.in/site/signup first). Must be a Windows PC (Windows 7, 8, 10 or 11). On Windows 7 specifically, the installer often shows a .NET Framework error — if that happens, download .NET Framework 4.5 from the same Integration Files portal page, install it, restart the PC, then run the BillFree Universal Setup again.",
         "Log in to the BillFree merchant portal (billfree.in) with the merchant's credentials. You land on the Home dashboard ('Business at a Glance').",
         "Open the Merchant Profile (top-left profile / My Account). It shows Business Details, Store details and Active Features. At the bottom, click 'Download Integration Files'.",
         "On the Integration Files page, download 'BillFree Universal Utility'. This is the BillFreeUniversalSetup Vxx.msi installer (e.g. V10.6). If the PC lacks .NET Framework 4.5, download and install that FIRST from the same page.",
@@ -38,53 +41,76 @@ export const KB = {
         "billfree configuration",
         "merchant id",
         "integration files",
-        ".net framework"
+        ".net framework",
+        "integration steps",
+        "new integration",
+        "billfree setup",
+        "new merchant setup",
+        "install billfree",
+        "new pc setup",
+        "universal setup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/setup-universal-1.png",
-          "caption": "Step 2 — After login you land on the Home dashboard ('Business at a Glance')."
+          "caption": "Step 2 — After login you land on the Home dashboard ('Business at a Glance').",
+          "step": 2
         },
         {
           "src": "kb-images/setup-universal-2.png",
-          "caption": "Step 3 — Open the Merchant Profile: Business & Store details plus Active Features. Click 'Download Integration Files'."
+          "caption": "Step 3 — Open the Merchant Profile: Business & Store details plus Active Features. Click 'Download Integration Files'.",
+          "step": 3
         },
         {
           "src": "kb-images/setup-universal-3.png",
-          "caption": "Step 4 — Integration Files page: download 'BillFree Universal Utility' (and .NET Framework 4.5 if not already installed)."
+          "caption": "Step 4 — Integration Files page: download 'BillFree Universal Utility' (and .NET Framework 4.5 if not already installed).",
+          "step": 4
         },
         {
           "src": "kb-images/setup-universal-4.png",
-          "caption": "Step 5 — The installer downloads (e.g. BillFreeUniversalSetup V10.6.msi). Open it to begin."
+          "caption": "Step 5 — The installer downloads (e.g. BillFreeUniversalSetup V10.6.msi). Open it to begin.",
+          "step": 5
         },
         {
           "src": "kb-images/setup-universal-5.png",
-          "caption": "Step 6 — BillFree Setup Wizard welcome screen. Click Next and finish with defaults."
+          "caption": "Step 6 — BillFree Setup Wizard welcome screen. Click Next and finish with defaults.",
+          "step": 6
         },
         {
           "src": "kb-images/setup-universal-6.png",
-          "caption": "Step 7 — After install, the BillFree folder appears on Local Disk (C:)."
+          "caption": "Step 7 — After install, the BillFree folder appears on Local Disk (C:).",
+          "step": 7
         },
         {
           "src": "kb-images/setup-universal-7.png",
-          "caption": "Step 8 — Inside C:\\BillFree: Data, Doc, Support and Temp working folders."
+          "caption": "Step 8 — Inside C:\\BillFree: Data, Doc, Support and Temp working folders.",
+          "step": 8
         },
         {
           "src": "kb-images/setup-universal-8.png",
-          "caption": "Step 9 — C:\\BillFree\\Support: run InstallPrinter_Win10.bat (or _Win7 on Windows 7) as administrator."
+          "caption": "Step 9 — C:\\BillFree\\Support: run InstallPrinter_Win10.bat (or _Win7 on Windows 7) as administrator.",
+          "step": 9
         },
         {
           "src": "kb-images/setup-universal-9.png",
-          "caption": "Step 10 — The script runs rundll32 printui.dll commands to install the HP driver, rename it 'BillFree', and bind it to lpt1:."
+          "caption": "Step 10 — The script runs rundll32 printui.dll commands to install the HP driver, rename it 'BillFree', and bind it to lpt1:.",
+          "step": 10
         },
         {
           "src": "kb-images/setup-universal-10.png",
-          "caption": "Step 11 — Run SetBillFreeDefaultPrinter.bat to make BillFree the default Windows printer."
+          "caption": "Step 11 — Run SetBillFreeDefaultPrinter.bat to make BillFree the default Windows printer.",
+          "step": 11
         },
         {
           "src": "kb-images/setup-universal-11.png",
-          "caption": "Step 12 — BillFree Configuration: (1) Folder Path, (2) Merchant ID (28669), (3) Target Printer = BillFree, (4) tick BillFree + BillFree + Print, (5) Config Mode = Yes for a first-time integration, (6) Forward Print Job = Yes with Fwd Target Printer, (7) Save."
+          "caption": "Step 12 — BillFree Configuration: (1) Folder Path, (2) Merchant ID (28669), (3) Target Printer = BillFree, (4) tick BillFree + BillFree + Print, (5) Config Mode = Yes for a first-time integration, (6) Forward Print Job = Yes with Fwd Target Printer, (7) Save.",
+          "step": 12
+        },
+        {
+          "src": "kb-images/win-run-as-admin.svg",
+          "caption": "Run a file as administrator",
+          "step": 9
         }
       ],
       "last_verified": "2026-07",
@@ -113,6 +139,8 @@ export const KB = {
       "category": "Core Setup",
       "system": "Universal Utility",
       "type": "reference",
+      "title": "How a bill reaches the customer's WhatsApp",
+      "title_hi": "Bill print se WhatsApp tak kaise pahunchta hai",
       "symptom": "What is the end-to-end digital bill flow",
       "cause": "POS Software -> BillFree -> Customer WhatsApp pipeline.",
       "solution": [
@@ -143,6 +171,8 @@ export const KB = {
       "category": "Core Setup",
       "system": "Universal Utility",
       "type": "setup",
+      "title": "What to fill in the BillFree Configuration screen",
+      "title_hi": "Configuration screen mein kya bharna hai",
       "symptom": "Configuration popup settings (XPS vs Text/DMP)",
       "cause": "Config mode differs by printing type.",
       "solution": [
@@ -157,13 +187,18 @@ export const KB = {
         "popup",
         "xps",
         "dmp",
-        "comp"
+        "comp",
+        "configuration window",
+        "config popup",
+        "what to fill",
+        "forward print setting"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/setup-config-popup-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/setup-config-popup-2.jpg",
@@ -187,6 +222,8 @@ export const KB = {
       "category": "Core Setup",
       "system": "Universal Utility",
       "type": "reference",
+      "title": "Mobile number does not come by itself in the popup",
+      "title_hi": "Popup mein mobile number apne aap nahi aata",
       "symptom": "Mobile number not auto-filling on the popup / which POS printing type am I dealing with (XPS vs Non-XPS vs Text/DMP)",
       "cause": "Whether BillFree can auto-read the bill depends on the POS print output type.",
       "solution": [
@@ -235,6 +272,8 @@ export const KB = {
       "category": "Core Setup",
       "system": "Universal Utility",
       "type": "reference",
+      "title": "What each button on the BillFree popup does",
+      "title_hi": "Popup ke har button ka matlab",
       "symptom": "What do the BillFree popup delivery options mean (Send to BillFree / BillFree + Print / Print Only)",
       "cause": "Every time a print is issued, BillFree pauses the print and shows a popup with delivery choices.",
       "solution": [
@@ -251,13 +290,18 @@ export const KB = {
         "print only",
         "digital bill",
         "whatsapp",
-        "sms"
+        "sms",
+        "send and print",
+        "send vs print",
+        "difference between send and print",
+        "popup buttons"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/popup-delivery-options-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 0
         }
       ],
       "last_verified": "2026-05",
@@ -273,6 +317,8 @@ export const KB = {
       "category": "Core Setup",
       "system": "Universal Utility",
       "type": "reference",
+      "title": "What is inside the C:\\BillFree folder",
+      "title_hi": "C:\\BillFree folder mein kya-kya hota hai",
       "symptom": "C:\\BillFree directory structure / what each folder does",
       "cause": "Post-install file layout.",
       "solution": [
@@ -306,6 +352,8 @@ export const KB = {
       "category": "Onboarding",
       "system": "Backend",
       "type": "setup",
+      "title": "Register a new merchant",
+      "title_hi": "Naye merchant ka account kaise banayein",
       "symptom": "Merchant onboarding & prerequisites / how to register a merchant",
       "cause": "Foundation must be set before any technical work.",
       "solution": [
@@ -319,13 +367,18 @@ export const KB = {
         "onboarding",
         "mid",
         "registration",
-        "signup"
+        "signup",
+        "new merchant",
+        "create mid",
+        "new merchant setup",
+        "merchant signup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/onboarding-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         }
       ],
       "last_verified": "2026-05",
@@ -341,6 +394,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Busy",
       "type": "howto",
+      "title": "Busy: choose the BillFree printer",
+      "title_hi": "Busy mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "How to select the BillFree printer in Busy",
       "cause": "Different paths for Standard vs Non-Standard formats.",
       "solution": [
@@ -350,17 +406,20 @@ export const KB = {
       "tags": [
         "busy",
         "printer",
-        "select"
+        "select",
+        "busy printer setup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/busy-select-printer-1.jpg",
-          "caption": "Step 1: Standard Format: Administrator > Configuration > Hardware Configuration."
+          "caption": "Step 1: Standard Format: Administrator > Configuration > Hardware Configuration.",
+          "step": 1
         },
         {
           "src": "kb-images/busy-select-printer-2.jpg",
-          "caption": "Step 2: Non-Standard Format: Administrator > Configuration > Invoice/Document Printing > Advanced Printing."
+          "caption": "Hardware Configuration screen: Default Printer Driver = BillFree",
+          "step": 1
         }
       ],
       "last_verified": "2026-05",
@@ -376,6 +435,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Busy",
       "type": "printing",
+      "title": "Busy: A5 bill prints wrong",
+      "title_hi": "Busy mein A5 bill galat print hota hai",
+      "pic": "size",
       "symptom": "A5 page prints incorrectly in Busy",
       "cause": "Preview and printer settings are mismatched.",
       "solution": [
@@ -389,7 +451,13 @@ export const KB = {
         "printing"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-printer-menu.svg",
+          "caption": "Right-click the printer",
+          "step": 1
+        }
+      ],
       "last_verified": "2026-05",
       "visibility": "public",
       "related": [
@@ -401,6 +469,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Busy",
       "type": "printing",
+      "title": "Busy: 3-inch bill has the wrong size",
+      "title_hi": "Busy mein 3-inch bill ka size galat aata hai",
+      "pic": "size",
       "symptom": "3-inch bill not sized correctly in Busy",
       "cause": "Digital bill does not respect the 3-inch printer setting.",
       "solution": [
@@ -413,7 +484,13 @@ export const KB = {
         "width"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/config-custom-width.png",
+          "caption": "BillFree Configuration: SetCustomWidth = Yes, Width = 80",
+          "step": 1
+        }
+      ],
       "last_verified": "2026-05",
       "visibility": "public",
       "related": [
@@ -426,6 +503,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Busy",
       "type": "printing",
+      "title": "Busy: one bill prints on two pages",
+      "title_hi": "Busy mein ek bill do page par aata hai",
+      "pic": "twopage",
       "symptom": "Bill prints on two separate pages (content on one, border on another)",
       "cause": "Page size mismatch.",
       "solution": [
@@ -439,7 +519,13 @@ export const KB = {
         "page size"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-printer-menu.svg",
+          "caption": "Right-click the printer",
+          "step": 1
+        }
+      ],
       "last_verified": "2026-05",
       "visibility": "public",
       "related": [
@@ -453,6 +539,8 @@ export const KB = {
       "category": "POS Integration",
       "system": "Busy",
       "type": "howto",
+      "title": "Busy: show the mobile number on the bill",
+      "title_hi": "Busy ke bill par mobile number kaise layein",
       "symptom": "How to add Mobile No. field in Busy (Standard Format)",
       "cause": "The field is an optional setting.",
       "solution": [
@@ -480,6 +568,8 @@ export const KB = {
       "category": "Email Integration",
       "system": "Busy",
       "type": "setup",
+      "title": "Busy: send bills by Gmail",
+      "title_hi": "Busy se Gmail ke zariye bill bhejna",
       "symptom": "How to configure Busy Email (Gmail) integration",
       "cause": "Email-based integration requires Gmail App Password and matching MID config.",
       "solution": [
@@ -497,41 +587,50 @@ export const KB = {
         "email",
         "gmail",
         "smtp",
-        "app password"
+        "app password",
+        "busy email integration"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/busy-email-1.jpg",
-          "caption": "Step 1: Prereqs: Gmail ID must match the user MID; POS Type 'Busy' selected in BillFree backend; 2-Step Verification ON in Go…"
+          "caption": "Step 1: Prereqs: Gmail ID must match the user MID; POS Type 'Busy' selected in BillFree backend; 2-Step Verification ON in Go…",
+          "step": 2
         },
         {
           "src": "kb-images/busy-email-2.jpg",
-          "caption": "Step 2: Generate Google App Password: Gmail > Manage Google Account > Security > App Passwords. Name it (e.g. 'Busy_Email'), …"
+          "caption": "Step 2: Generate Google App Password: Gmail > Manage Google Account > Security > App Passwords. Name it (e.g. 'Busy_Email'), …",
+          "step": 2
         },
         {
           "src": "kb-images/busy-email-3.jpg",
-          "caption": "Step 3: Busy: Administration > Configuration > Email Configuration. Check 'Send Directly' and 'PDF+XML Attachment' (invoice o…"
+          "caption": "Step 3: Busy: Administration > Configuration > Email Configuration. Check 'Send Directly' and 'PDF+XML Attachment' (invoice o…",
+          "step": 2
         },
         {
           "src": "kb-images/busy-email-4.jpg",
-          "caption": "Step 4: SMTP Server: smtp.gmail.com | Username: merchant Gmail ID | Password: paste 16-char App Password."
+          "caption": "Step 4: SMTP Server: smtp.gmail.com | Username: merchant Gmail ID | Password: paste 16-char App Password.",
+          "step": 3
         },
         {
           "src": "kb-images/busy-email-5.jpg",
-          "caption": "Step 5: From: Merchant Name | Reply To: Merchant Email ID."
+          "caption": "Step 5: From: Merchant Name | Reply To: Merchant Email ID.",
+          "step": 4
         },
         {
           "src": "kb-images/busy-email-6.jpg",
-          "caption": "Step 6: Administration > Configuration > Vouchers Configuration > Sales > Main > Voucher Configuration."
+          "caption": "Step 6: Administration > Configuration > Vouchers Configuration > Sales > Main > Voucher Configuration.",
+          "step": 6
         },
         {
           "src": "kb-images/busy-email-7.jpg",
-          "caption": "Step 7: Set 'Separate Billing Details' = Y; 'Specify key field' = Mobile No.; 'Send Email After Saving' = Y."
+          "caption": "Step 7: Set 'Separate Billing Details' = Y; 'Specify key field' = Mobile No.; 'Send Email After Saving' = Y.",
+          "step": 6
         },
         {
           "src": "kb-images/busy-email-8.jpg",
-          "caption": "Step 8: Email format: Standard. Prompt for sending email: Y (set N to auto-send). Show email options: Y. Send to Party: Y. BC…"
+          "caption": "Step 8: Email format: Standard. Prompt for sending email: Y (set N to auto-send). Show email options: Y. Send to Party: Y. BC…",
+          "step": 8
         }
       ],
       "last_verified": "2026-05",
@@ -546,6 +645,8 @@ export const KB = {
       "category": "POS Integration",
       "system": "Tally",
       "type": "howto",
+      "title": "Tally: add the mobile number field",
+      "title_hi": "Tally mein mobile number ka field jodna",
       "symptom": "How to add Mobile No. field in Tally using TDL (Standard Format)",
       "cause": "TDL file is required to add the field.",
       "solution": [
@@ -576,6 +677,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Tally",
       "type": "howto",
+      "title": "Tally: choose the BillFree printer",
+      "title_hi": "Tally mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "How to select the BillFree printer in Tally",
       "cause": "Printer is selected from the print configuration menu.",
       "solution": [
@@ -588,7 +692,9 @@ export const KB = {
         "tally",
         "printer",
         "select",
-        "das"
+        "das",
+        "select billfree printer in tally",
+        "set printer in tally"
       ],
       "level": "L1",
       "images": [],
@@ -607,6 +713,8 @@ export const KB = {
       "category": "Setup Utility",
       "system": "Tally",
       "type": "setup",
+      "title": "Tally: install BillTransfer (no printer needed)",
+      "title_hi": "Tally mein BillTransfer kaise lagayein",
       "symptom": "How to install Tally BillTransfer utility",
       "cause": "BillTransfer enables direct Tally integration without a virtual printer.",
       "solution": [
@@ -631,47 +739,58 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/tally-billtransfer-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/tally-billtransfer-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/tally-billtransfer-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/tally-billtransfer-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/tally-billtransfer-5.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         },
         {
           "src": "kb-images/tally-billtransfer-6.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         },
         {
           "src": "kb-images/tally-billtransfer-8.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/tally-billtransfer-9.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/tally-billtransfer-7.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 7
         },
         {
           "src": "kb-images/tally-billtransfer-10.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 8
         },
         {
           "src": "kb-images/tally-billtransfer-11.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 9
         }
       ],
       "last_verified": "2026-05",
@@ -689,6 +808,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Tally",
       "type": "setup",
+      "title": "Tally: set up the API integration (TDL file)",
+      "title_hi": "Tally API integration ke poore steps",
       "symptom": "How to configure Tally API TDL plugin (BillFreeTallyApi.tcp)",
       "cause": "API push model via TDL addon.",
       "solution": [
@@ -704,41 +825,52 @@ export const KB = {
         "api",
         "tdl",
         "addon",
-        "plugin"
+        "plugin",
+        "tally integration",
+        "tally setup",
+        "tally api integration"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/tally-api-tdl-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/tally-api-tdl-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/tally-api-tdl-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/tally-api-tdl-6.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/tally-api-tdl-5.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/tally-api-tdl-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/tally-api-tdl-7.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/tally-api-tdl-8.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         }
       ],
       "last_verified": "2026-05",
@@ -758,6 +890,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "GoFrugal",
       "type": "howto",
+      "title": "GoFrugal: choose the BillFree printer",
+      "title_hi": "GoFrugal mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "How to select the BillFree printer in Go Frugal",
       "cause": "Selected via preview > printer settings.",
       "solution": [
@@ -770,7 +905,9 @@ export const KB = {
         "gofrugal",
         "printer",
         "select",
-        "preview"
+        "preview",
+        "gofrugal integration",
+        "gofrugal setup"
       ],
       "level": "L1",
       "images": [],
@@ -788,6 +925,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "GoFrugal",
       "type": "printing",
+      "title": "GoFrugal: long bill or thermal print is wrong",
+      "title_hi": "GoFrugal mein lamba bill ya thermal print galat aata hai",
+      "pic": "choose",
       "symptom": "Long bill / thermal printer issue in Go Frugal",
       "cause": "Printer type set incorrectly.",
       "solution": [
@@ -815,6 +955,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "GoFrugal",
       "type": "howto",
+      "title": "GoFrugal: change the printer from Bill List (Reprint)",
+      "title_hi": "Bill List se printer kaise badlein",
+      "pic": "choose",
       "symptom": "GoFrugal printer change / selection via Bill List reprint",
       "cause": "Printer changed from preview screen.",
       "solution": [
@@ -834,19 +977,23 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/gofrugal2-select-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/gofrugal2-select-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/gofrugal2-select-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/gofrugal2-select-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         }
       ],
       "last_verified": "2026-05",
@@ -860,6 +1007,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Marg",
       "type": "setup",
+      "title": "Marg: set BillFree as the printer",
+      "title_hi": "Marg mein BillFree printer kaise set karein",
+      "pic": "choose",
       "symptom": "How to configure Marg",
       "cause": "Printer mapped to LPT1.",
       "solution": [
@@ -873,17 +1023,21 @@ export const KB = {
         "marg",
         "lpt1",
         "printer",
-        "config"
+        "config",
+        "marg config",
+        "marg integration"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/marg-config-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/marg-config-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         }
       ],
       "last_verified": "2026-05",
@@ -897,6 +1051,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Marg",
       "type": "printing",
+      "title": "Marg: print is cut on the left side",
+      "title_hi": "Marg ka print left side se kat raha hai",
+      "pic": "cutleft",
       "symptom": "Print cut from the left side on the physical thermal receipt (Marg 3-inch cash memo) - digital bill is fine",
       "cause": "The left-cut is on the PHYSICAL print only; the digital bill is unaffected because BillFree rebuilds it from the parsed text. The report's leftmost content sits at the very edge (left margin = 0), inside the printer's non-printable 'dead zone' (a 2-4 mm strip most printers physically cannot print), so those characters clip. It can also happen when the report is wider than the printer's printable area.",
       "solution": [
@@ -938,6 +1095,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Marg",
       "type": "printing",
+      "title": "Marg: digital bill comes in A4, not 3-inch",
+      "title_hi": "Marg ka digital bill A4 mein aa raha hai",
+      "pic": "size",
       "symptom": "Digital bill appears in A4 instead of 3-inch (Marg)",
       "cause": "Width not set.",
       "solution": [
@@ -951,7 +1111,13 @@ export const KB = {
         "width"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/config-custom-width.png",
+          "caption": "BillFree Configuration: SetCustomWidth = Yes, Width = 80",
+          "step": 1
+        }
+      ],
       "last_verified": "2026-05",
       "visibility": "public",
       "related": [
@@ -965,6 +1131,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Marg",
       "type": "setup",
+      "title": "Marg: full BillFree activation (API)",
+      "title_hi": "Marg mein BillFree activate karne ke poore steps",
       "symptom": "How to activate BillFree in Marg ERP (EXE utility + Self-Designed Report method)",
       "cause": "Marg ERP integrates BillFree via a custom Self-Designed Report that runs CONFIG.EXE. An Auth Key (from BillFree backend) and an Admin Key (generated at kridhaverse.com) are both required for activation.",
       "solution": [
@@ -996,7 +1164,10 @@ export const KB = {
         "activation",
         "digital bill",
         "rewards",
-        "billfree setup exe"
+        "billfree setup exe",
+        "marg integration",
+        "marg setup",
+        "marg api integration"
       ],
       "level": "L1",
       "images": [
@@ -1018,6 +1189,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Zorder",
       "type": "howto",
+      "title": "Zorder: choose the BillFree printer",
+      "title_hi": "Zorder mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "How to select the printer in Zorder",
       "cause": "Format-to-printer mapping in Options.",
       "solution": [
@@ -1030,25 +1204,31 @@ export const KB = {
         "zorder",
         "printer",
         "select",
-        "format"
+        "format",
+        "zorder integration",
+        "zorder setup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/zorder-select-1.jpg",
-          "caption": "Step 1: Zorder > Tools > Options (Printer Settings)."
+          "caption": "Step 1: Zorder > Tools > Options (Printer Settings).",
+          "step": 1
         },
         {
           "src": "kb-images/zorder-select-2.jpg",
-          "caption": "Step 2: Click Printer Settings; you'll see the list of formats and selected printers."
+          "caption": "Step 2: Click Printer Settings; you'll see the list of formats and selected printers.",
+          "step": 2
         },
         {
           "src": "kb-images/zorder-select-3.jpg",
-          "caption": "Step 3: Select the format, select the BillFree printer and page size."
+          "caption": "Step 3: Select the format, select the BillFree printer and page size.",
+          "step": 3
         },
         {
           "src": "kb-images/zorder-select-4.jpg",
-          "caption": "Step 4: Test by giving a print command in Zorder."
+          "caption": "Step 4: Test by giving a print command in Zorder.",
+          "step": 4
         }
       ],
       "last_verified": "2026-05",
@@ -1062,6 +1242,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Shopper",
       "type": "howto",
+      "title": "Shopper: choose the BillFree printer",
+      "title_hi": "Shopper mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "How to select the printer in Shopper",
       "cause": "Print Engine Configuration per transaction.",
       "solution": [
@@ -1075,29 +1258,36 @@ export const KB = {
         "shopper",
         "printer",
         "print engine",
-        "dos"
+        "dos",
+        "shopper integration",
+        "shopper setup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/shopper-select-1.jpg",
-          "caption": "Step 1: Open Shopper logged in as admin/main user."
+          "caption": "Step 1: Open Shopper logged in as admin/main user.",
+          "step": 2
         },
         {
           "src": "kb-images/shopper-select-2.jpg",
-          "caption": "Step 2: Print Engine Configuration > Configure Specific Transaction."
+          "caption": "Step 2: Print Engine Configuration > Configure Specific Transaction.",
+          "step": 2
         },
         {
           "src": "kb-images/shopper-select-3.jpg",
-          "caption": "Step 3: Sales > Sales Transaction > click the selected template/format."
+          "caption": "Step 3: Sales > Sales Transaction > click the selected template/format.",
+          "step": 3
         },
         {
           "src": "kb-images/shopper-select-4.jpg",
-          "caption": "Step 4: Click Parameters > printer selection setting > select BillFree printer, then Save (Windows printing)."
+          "caption": "Step 4: Click Parameters > printer selection setting > select BillFree printer, then Save (Windows printing).",
+          "step": 4
         },
         {
           "src": "kb-images/shopper-select-5.jpg",
-          "caption": "Step 5: For text printing: select their printer and choose DOS Printing."
+          "caption": "Step 5: For text printing: select their printer and choose DOS Printing.",
+          "step": 5
         }
       ],
       "last_verified": "2026-05",
@@ -1111,6 +1301,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Logics",
       "type": "howto",
+      "title": "Logics: choose the BillFree printer",
+      "title_hi": "Logics mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "How to select the printer in Logics ERP",
       "cause": "Printer changed from Print Designer file settings.",
       "solution": [
@@ -1125,25 +1318,33 @@ export const KB = {
         "logics",
         "printer",
         "print designer",
-        "erp"
+        "erp",
+        "logics integration",
+        "logics setup",
+        "logics printer",
+        "select printer in logics"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/logics-select-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/logics-select-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/logics-select-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         },
         {
           "src": "kb-images/logics-select-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         }
       ],
       "last_verified": "2026-05",
@@ -1158,6 +1359,8 @@ export const KB = {
       "category": "POS Integration",
       "system": "WizApp",
       "type": "setup",
+      "title": "WizApp part 1: add the BillFree bill format",
+      "title_hi": "WizApp mein BillFree ka bill format lagana",
       "symptom": "WizApp printer selection — Phase 1: format init & Crystal Reports dependency",
       "cause": "WizApp uses Crystal Reports (.rpt) templates.",
       "solution": [
@@ -1175,49 +1378,61 @@ export const KB = {
         "crystal report",
         "rpt",
         "thermal",
-        "sap"
+        "sap",
+        "wizapp integration",
+        "wizapp setup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/wizapp-phase1-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/wizapp-phase1-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/wizapp-phase1-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/wizapp-phase1-5.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/wizapp-phase1-6.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         },
         {
           "src": "kb-images/wizapp-phase1-7.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/wizapp-phase1-8.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/wizapp-phase1-9.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/wizapp-phase1-10.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 7
         },
         {
           "src": "kb-images/wizapp-phase1-11.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 8
         },
         {
           "src": "kb-images/wizapp-phase1-2.jpg",
@@ -1236,6 +1451,8 @@ export const KB = {
       "category": "POS Integration",
       "system": "WizApp",
       "type": "setup",
+      "title": "WizApp part 2: make the BillFree format the default",
+      "title_hi": "WizApp mein BillFree format ko default banana",
       "symptom": "WizApp Phase 2: manual report configuration (.rdlc vs .rpt)",
       "cause": "Bill format unreadable or in .rdlc; add a readable .rpt manually.",
       "solution": [
@@ -1256,19 +1473,23 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/wizapp-phase2-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/wizapp-phase2-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/wizapp-phase2-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/wizapp-phase2-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         }
       ],
       "last_verified": "2026-05",
@@ -1282,6 +1503,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Drishti",
       "type": "howto",
+      "title": "Drishti: choose the BillFree printer",
+      "title_hi": "Drishti mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "How to select the printer in Drishti",
       "cause": "Uses .rpt (Crystal Report) in most cases.",
       "solution": [
@@ -1292,7 +1516,9 @@ export const KB = {
         "drishti",
         "crystal report",
         "rpt",
-        "printer"
+        "printer",
+        "drishti integration",
+        "drishti setup"
       ],
       "level": "L1",
       "images": [],
@@ -1308,6 +1534,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Monark",
       "type": "howto",
+      "title": "Monark: choose the BillFree printer",
+      "title_hi": "Monark mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "How to select the printer in Monark",
       "cause": "Uses .rpt (Crystal Report) in most cases.",
       "solution": [
@@ -1318,7 +1547,9 @@ export const KB = {
         "monark",
         "crystal report",
         "rpt",
-        "printer"
+        "printer",
+        "monark integration",
+        "monark setup"
       ],
       "level": "L1",
       "images": [],
@@ -1334,6 +1565,8 @@ export const KB = {
       "category": "POS Integration",
       "system": "Wondersoft eShopaid",
       "type": "howto",
+      "title": "eShopaid: check if printing is Windows or DOS",
+      "title_hi": "Printing Windows hai ya DOS, kaise dekhein",
       "symptom": "Wondersoft eShopaid — identify printing type (Win vs Dos)",
       "cause": "Integration path depends on PrinterType in Printer Manager.",
       "solution": [
@@ -1347,13 +1580,17 @@ export const KB = {
         "wondersoft",
         "win",
         "dos",
-        "printer type"
+        "printer type",
+        "eshopaid integration",
+        "eshopaid setup",
+        "wondersoft integration"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/eshopaid-identify-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         }
       ],
       "last_verified": "2026-05",
@@ -1367,6 +1604,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Wondersoft eShopaid",
       "type": "howto",
+      "title": "eShopaid (Windows printing): choose the BillFree printer",
+      "title_hi": "eShopaid mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "eShopaid Path A — Windows printing, select BillFree printer",
       "cause": "PrinterType = Windows.",
       "solution": [
@@ -1378,7 +1618,8 @@ export const KB = {
         "eshopaid",
         "wondersoft",
         "windows",
-        "printer"
+        "printer",
+        "eshopaid printer setup"
       ],
       "level": "L1",
       "images": [],
@@ -1394,6 +1635,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Acme",
       "type": "howto",
+      "title": "Acme: choose the BillFree printer",
+      "title_hi": "Acme mein BillFree printer kaise chunein",
+      "pic": "choose",
       "symptom": "Acme (eShopaid variant) — change printer via Document Printing Format Setting",
       "cause": "Acme variants use the A15 Document Printing Format Setting module.",
       "solution": [
@@ -1408,25 +1652,31 @@ export const KB = {
         "eshopaid",
         "a15",
         "printer",
-        "document format"
+        "document format",
+        "acme integration",
+        "acme setup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/acme-printer-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/acme-printer-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/acme-printer-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/acme-printer-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         }
       ],
       "last_verified": "2026-05",
@@ -1440,6 +1690,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Arnon",
       "type": "howto",
+      "title": "Arnon: choose the BillFree printer and bill format",
+      "title_hi": "Arnon mein BillFree printer aur format lagana",
+      "pic": "choose",
       "symptom": "How to select printer and bind custom template in Arnon POS",
       "cause": "Uses .rpt (Crystal Report).",
       "solution": [
@@ -1455,29 +1708,36 @@ export const KB = {
         "crystal report",
         "rpt",
         "template",
-        "printer"
+        "printer",
+        "arnon integration",
+        "arnon setup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/arnon-printer-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/arnon-printer-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/arnon-printer-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/arnon-printer-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/arnon-printer-5.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         }
       ],
       "last_verified": "2026-05",
@@ -1491,6 +1751,8 @@ export const KB = {
       "category": "API Integration",
       "system": "General",
       "type": "reference",
+      "title": "How an API integration works",
+      "title_hi": "API integration kaise kaam karta hai",
       "symptom": "API request flow / internal breakdown",
       "cause": "API integrations need no file install — POS pushes invoice JSON.",
       "solution": [
@@ -1504,7 +1766,10 @@ export const KB = {
         "flow",
         "post",
         "token",
-        "mid"
+        "mid",
+        "api flow",
+        "data flow",
+        "how data goes"
       ],
       "level": "L1",
       "images": [],
@@ -1525,6 +1790,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Zoho",
       "type": "setup",
+      "title": "Zoho: connect BillFree (webhook setup)",
+      "title_hi": "Zoho ko BillFree se kaise jodein",
       "symptom": "Zoho Inventory / Zoho ERP API integration (Webhook + Workflow Rule)",
       "cause": "Zoho sends invoice data to BillFree when invoice is marked Paid. No plugin needed.",
       "solution": [
@@ -1550,53 +1817,70 @@ export const KB = {
         "zoho erp",
         "manual execute works",
         "not triggering automatically",
-        "workflow rule not firing"
+        "workflow rule not firing",
+        "zoho integration",
+        "zoho setup",
+        "zoho webhook setup",
+        "zoho books integration"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/zoho-api-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/zoho-api-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/zoho-api-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/zoho-api-5.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/zoho-api-6.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/zoho-api-8.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/zoho-api-9.jpg",
-          "caption": ""
+          "caption": "Criteria screen: keep only the line \"Status is Paid\"",
+          "step": 7,
+          "note": "Criteria screen: keep only the line \"Status is Paid\""
         },
         {
           "src": "kb-images/zoho-api-10.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 8
         },
         {
           "src": "kb-images/zoho-api-11.jpg",
-          "caption": ""
+          "caption": "Save the rule (this old photo still shows the Invoice# line, which you must not add)",
+          "step": 9,
+          "note": "Save the rule (this old photo still shows the Invoice# line, which you must not add)"
         },
         {
           "src": "kb-images/zoho-api-7.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 9
         },
         {
           "src": "kb-images/zoho-api-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 10
         }
       ],
       "last_verified": "2026-12",
@@ -1611,6 +1895,8 @@ export const KB = {
       "category": "API Integration",
       "system": "QuickBill",
       "type": "setup",
+      "title": "QuickBill: connect BillFree and set discounts",
+      "title_hi": "QuickBill ko BillFree se kaise jodein",
       "symptom": "QuickBill API integration & discount config",
       "cause": "Auth-token based loyalty enablement.",
       "solution": [
@@ -1625,33 +1911,41 @@ export const KB = {
         "api",
         "access token",
         "discount",
-        "loyalty"
+        "loyalty",
+        "quickbill integration",
+        "quickbill setup"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/quickbill-api-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/quickbill-api-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/quickbill-api-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/quickbill-api-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/quickbill-api-5.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         },
         {
           "src": "kb-images/quickbill-api-6.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         }
       ],
       "last_verified": "2026-05",
@@ -1665,6 +1959,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Genesys",
       "type": "setup",
+      "title": "Genesys: connect BillFree",
+      "title_hi": "Genesys ko BillFree se kaise jodein",
       "symptom": "Genesys API integration (Auth Token push model)",
       "cause": "Auth-token push of invoice data.",
       "solution": [
@@ -1678,7 +1974,9 @@ export const KB = {
         "genesys",
         "api",
         "auth token",
-        "push"
+        "push",
+        "genesys integration",
+        "genesys setup"
       ],
       "level": "L1",
       "images": [],
@@ -1695,6 +1993,8 @@ export const KB = {
       "category": "API Integration",
       "system": "PetPooja",
       "type": "reference",
+      "title": "PetPooja: connect BillFree (steps not checked yet)",
+      "title_hi": "PetPooja ko BillFree se jodna",
       "symptom": "PetPooja API integration",
       "cause": "Auth-token based API integration.",
       "solution": [
@@ -1707,7 +2007,9 @@ export const KB = {
         "api",
         "auth token",
         "petpooja",
-        "unverified"
+        "unverified",
+        "petpooja integration",
+        "petpooja setup"
       ],
       "level": "L1",
       "images": [],
@@ -1721,6 +2023,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Busy",
       "type": "setup",
+      "title": "Busy API part 1: install the add-on",
+      "title_hi": "Busy mein BillFree add-on lagana",
       "symptom": "Busy API / Add-on installation (Part 1)",
       "cause": "DLL-based add-on install.",
       "solution": [
@@ -1737,29 +2041,37 @@ export const KB = {
         "dll",
         "regsvr32",
         "addon",
-        "addons.ini"
+        "addons.ini",
+        "busy integration",
+        "busy setup",
+        "busy api integration"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/busy-api-install-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/busy-api-install-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/busy-api-install-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/busy-api-install-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/busy-api-install-5.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         }
       ],
       "last_verified": "2026-05",
@@ -1778,6 +2090,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Busy",
       "type": "setup",
+      "title": "Busy API part 2: restore BillFree.bcd",
+      "title_hi": "Busy mein BillFree.bcd restore karna",
       "symptom": "Busy API Part 2 — restore custom validation (BillFree.bcd)",
       "cause": "Custom validation must be restored in BUSY.",
       "solution": [
@@ -1800,55 +2114,68 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/busy-api-bcd-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/busy-api-bcd-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/busy-api-bcd-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 3
         },
         {
           "src": "kb-images/busy-api-bcd-6.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/busy-api-bcd-5.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/busy-api-bcd-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 4
         },
         {
           "src": "kb-images/busy-api-bcd-7.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         },
         {
           "src": "kb-images/busy-api-bcd-8.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         },
         {
           "src": "kb-images/busy-api-bcd-9.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/busy-api-bcd-10.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/busy-api-bcd-11.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/busy-api-bcd-12.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         },
         {
           "src": "kb-images/busy-api-bcd-13.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 6
         }
       ],
       "last_verified": "2026-05",
@@ -1867,6 +2194,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Busy",
       "type": "setup",
+      "title": "Busy API part 3: turn on the mobile number field",
+      "title_hi": "Busy mein mobile number ka field chalu karna",
       "symptom": "Busy API Part 3 — enable separate billing/shipping (mobile number required)",
       "cause": "Mobile number capture requires separate billing details.",
       "solution": [
@@ -1884,19 +2213,23 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/busy-api-billship-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/busy-api-billship-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/busy-api-billship-4.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/busy-api-billship-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         }
       ],
       "last_verified": "2026-05",
@@ -1915,6 +2248,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Busy",
       "type": "setup",
+      "title": "Busy API part 4: choose which stores send bills",
+      "title_hi": "Kaun se store se bill jayega, ye chunna",
       "symptom": "Busy API Part 4 — voucher series group config (multiple stores)",
       "cause": "Restrict BillFree trigger to specific stores.",
       "solution": [
@@ -1933,19 +2268,23 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/busy-api-vsg-1.jpg",
-          "caption": "Step 1: Administration > Configuration > Voucher Series Configuration > Sale > Voucher Series Group Management."
+          "caption": "Step 1: Administration > Configuration > Voucher Series Configuration > Sale > Voucher Series Group Management.",
+          "step": 1
         },
         {
           "src": "kb-images/busy-api-vsg-2.jpg",
-          "caption": "Step 2: Create a new Voucher Series Group named 'BillFree'."
+          "caption": "Step 2: Create a new Voucher Series Group named 'BillFree'.",
+          "step": 1
         },
         {
           "src": "kb-images/busy-api-vsg-4.jpg",
-          "caption": "Step 3: Add required Sale Voucher Series to this group; save."
+          "caption": "Step 3: Add required Sale Voucher Series to this group; save.",
+          "step": 1
         },
         {
           "src": "kb-images/busy-api-vsg-3.jpg",
-          "caption": "Step 4: Only voucher series in this group will trigger the BillFree Loyalty form during billing."
+          "caption": "Step 4: Only voucher series in this group will trigger the BillFree Loyalty form during billing.",
+          "step": 3
         }
       ],
       "last_verified": "2026-05",
@@ -1964,6 +2303,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Busy",
       "type": "setup",
+      "title": "Busy API part 5: fill the BillFree Configuration screen",
+      "title_hi": "Busy mein BillFree Configuration bharna",
       "symptom": "Busy API Part 5 — add-on configuration",
       "cause": "Final add-on config screen.",
       "solution": [
@@ -1986,15 +2327,18 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/busy-api-config-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 1
         },
         {
           "src": "kb-images/busy-api-config-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         },
         {
           "src": "kb-images/busy-api-config-3.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 7
         }
       ],
       "last_verified": "2026-05",
@@ -2015,6 +2359,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Busy",
       "type": "howto",
+      "title": "Busy API part 6: give the BillFree discount",
+      "title_hi": "Bill banate waqt BillFree discount dena",
       "symptom": "Busy API Part 6 — applying BillFree discount during billing",
       "cause": "Hotkey applies the discount.",
       "solution": [
@@ -2044,6 +2390,8 @@ export const KB = {
       "category": "API Integration",
       "system": "Busy",
       "type": "howto",
+      "title": "Busy API parts 7 and 8: send the bill and use rewards",
+      "title_hi": "Bill bhejna aur loyalty points use karna",
       "symptom": "Busy API Part 7/8 — process to digital bill & loyalty/rewards flow",
       "cause": "Mobile no. + send confirmation drives delivery and loyalty.",
       "solution": [
@@ -2068,11 +2416,13 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/busy-api-digitalbill-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         },
         {
           "src": "kb-images/busy-api-digitalbill-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 7
         }
       ],
       "last_verified": "2026-05",
@@ -2091,8 +2441,11 @@ export const KB = {
       "category": "Common Issue",
       "system": "Windows",
       "type": "error",
-      "level": "L1",
+      "title": "Windows 7: .NET does not install",
+      "title_hi": "Windows 7 par .NET install nahi hota",
+      "pic": "install",
       "symptom": ".NET Framework fails to install on Windows 7 (hresult 0xc8000222)",
+      "level": "L1",
       "cause": "Windows Update service is blocking the installation.",
       "solution": [
         "Open CMD as Administrator.",
@@ -2112,6 +2465,11 @@ export const KB = {
         {
           "src": "kb-images/ci-net7-1.jpg",
           "caption": ""
+        },
+        {
+          "src": "kb-images/win-start-admin.svg",
+          "caption": "Open a program as administrator",
+          "step": 1
         }
       ],
       "last_verified": "2026-05",
@@ -2126,11 +2484,14 @@ export const KB = {
       "category": "Common Issue",
       "system": "Windows",
       "type": "error",
+      "title": "BillFree setup file does not install",
+      "title_hi": "BillFree ka setup install nahi ho raha",
+      "pic": "install",
       "symptom": "BillFree Utility installation fails",
       "cause": "Installer popup missing, interrupted install, or full C: drive.",
       "solution": [
-        "Cause 1 (no popup): disable antivirus/firewall temporarily; Task Manager > Details > end any msiexec.exe; right-click installer > Run as Administrator.",
-        "Cause 2 ('installation was interrupted'): run installer as Administrator; if persists use 'Microsoft Install and Uninstall Troubleshooter' to clean partial installs.",
+        "Cause 1 (no popup): turn off the antivirus / firewall for a short time. Open Task Manager > Details > end any msiexec.exe. Then start the setup again as administrator: an .msi file has no 'Run as administrator' in its right-click menu, so open CMD as Administrator and run `msiexec /i \"C:\\full path\\BillFreeUniversalSetup.msi\"` with the real path of the downloaded file.",
+        "Cause 2 ('installation was interrupted'): start the setup from CMD as Administrator, same as in step 1. If it still stops, use 'Microsoft Install and Uninstall Troubleshooter' to clean partial installs, then try again.",
         "Cause 3 (C: drive full): run Disk Cleanup to free space, or install to a different drive (e.g. D:); retry."
       ],
       "tags": [
@@ -2138,10 +2499,19 @@ export const KB = {
         "installer",
         "msiexec",
         "disk full",
-        "antivirus"
+        "antivirus",
+        "installation interrupted",
+        "setup interrupted",
+        "install failed"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-start-admin.svg",
+          "caption": "Open a program as administrator",
+          "step": 1
+        }
+      ],
       "last_verified": "2026-05",
       "visibility": "public",
       "related": [
@@ -2155,6 +2525,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "error",
+      "title": "BillFree printer does not install",
+      "title_hi": "BillFree printer install nahi ho raha",
+      "pic": "install",
       "symptom": "BillFree printer installation fails",
       "cause": "Spooler stopped, wrong bitness, server compatibility, or Protected Print Mode, or Windows on an Apple-silicon Mac (ARM).",
       "solution": [
@@ -2177,7 +2550,12 @@ export const KB = {
         "arm",
         "0x800f0214",
         "applicable device infs",
-        "installprinter"
+        "installprinter",
+        "printer install",
+        "billfree printer install",
+        "install printer",
+        "virtual printer",
+        "virtual printer install"
       ],
       "level": "L1",
       "images": [],
@@ -2197,6 +2575,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "error",
+      "title": "Error: Printer properties cannot be displayed",
+      "title_hi": "Printer properties khulti nahi, error aata hai",
+      "pic": "noprint",
       "symptom": "Error: 'Printer properties cannot be displayed. The data area passed to a system call is too small.'",
       "cause": "Corrupted printer driver installation.",
       "solution": [
@@ -2228,6 +2609,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "printing",
+      "title": "Cash drawer does not open after BillFree",
+      "title_hi": "BillFree ke baad cash drawer (galla) nahi khulta",
+      "pic": "drawer",
       "symptom": "Cash drawer not opening after BillFree integration (opens fine on direct / native print)",
       "cause": "BillFree captures the POS print as XPS (a graphical format) and forwards a rendered copy to the thermal printer. Raw ESC/POS control codes embedded in the original print — including the cash-drawer 'kick' (ESC p / 1B 70) — are not preserved in XPS, so the forwarded print never triggers the drawer. Direct (non-BillFree) printing kept those codes, which is why the drawer opened before. The drawer must therefore be opened at the printer-driver level so it fires on the forwarded job.",
       "solution": [
@@ -2258,7 +2642,13 @@ export const KB = {
         "dart"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-printer-menu.svg",
+          "caption": "Right-click the printer",
+          "step": 2
+        }
+      ],
       "last_verified": "2026-06",
       "visibility": "public",
       "related": [
@@ -2273,6 +2663,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "printing",
+      "title": "A4 bill on A5 paper prints cut or shifted",
+      "title_hi": "A4 ka bill A5 paper par kat ya hil jata hai",
+      "pic": "size",
       "symptom": "A4 invoice prints fine directly from POS but is misaligned / cut / distorted when routed through BillFree (POS format A4, customer paper A5)",
       "cause": "BillFree's virtual printer intercepts the print job and processes it based on ITS OWN configured page size. If the BillFree printer is set to A5 (to match the physical paper) while the POS invoice format is A4, BillFree tries to scale/squeeze the A4 layout into A5 during interception — causing misalignment, cutting, or distortion. Printing directly from the POS works because no interception/rescaling happens.",
       "solution": [
@@ -2301,7 +2694,13 @@ export const KB = {
         "printing"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-printer-menu.svg",
+          "caption": "Right-click the printer",
+          "step": 2
+        }
+      ],
       "last_verified": "2026-06",
       "visibility": "public",
       "related": [
@@ -2321,6 +2720,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "printing",
+      "title": "A5 bill prints cut or turned",
+      "title_hi": "A5 bill kata ya ghuma hua print hota hai",
+      "pic": "turned",
       "symptom": "A5 invoice format prints incorrectly / fails via BillFree (clipping, rotation, truncation) unless both BillFree and the physical printer have the correct multi-level page-size settings",
       "cause": "An A5 invoice routed through BillFree needs the page size set at TWO levels on BOTH printers: the General (main) page size = A5, and the Advanced / Capture (logical) page size = A4. If the Advanced/Capture size is left wrong (or only the General size is set), BillFree captures or scales the bill incorrectly, producing clipping, rotation, or truncation on the A5 output.",
       "solution": [
@@ -2349,10 +2751,18 @@ export const KB = {
         "truncation",
         "invoice format",
         "billfree reset",
-        "printing"
+        "printing",
+        "a5 bill cut",
+        "a5 cut"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-printer-menu.svg",
+          "caption": "Right-click the printer",
+          "step": 3
+        }
+      ],
       "last_verified": "2026-06",
       "visibility": "public",
       "related": [
@@ -2370,6 +2780,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "printing",
+      "title": "Print is cut at the bottom",
+      "title_hi": "Print neeche se kat raha hai",
+      "pic": "cutbottom",
       "symptom": "Invoice (A4 or A5) printed via BillFree is cut off at the bottom — some content missing — even though the POS and printer report the correct page size",
       "cause": "The printer's effective printable area is slightly smaller than the document layout expects, so the last lines of the bill fall outside the printable region and get clipped. The page size 'matches' on paper, but the usable print area does not fully cover the document height.",
       "solution": [
@@ -2398,7 +2811,13 @@ export const KB = {
         "printing"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-new-paper-size.svg",
+          "caption": "Print Server Properties, Forms tab",
+          "step": 2
+        }
+      ],
       "last_verified": "2026-06",
       "visibility": "public",
       "related": [
@@ -2416,6 +2835,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "error",
+      "title": "Printer error 0x709",
+      "title_hi": "Default printer set karte waqt error 0x709",
+      "pic": "choose",
       "symptom": "Error 0x00000709 'Operation could not be completed. Double check the printer's name...'",
       "cause": "Corrupted registry entry for the default printer.",
       "solution": [
@@ -2436,7 +2858,13 @@ export const KB = {
         "set as default error"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-start-admin.svg",
+          "caption": "Open a program as administrator",
+          "step": 1
+        }
+      ],
       "last_verified": "2026-05",
       "visibility": "public",
       "related": [
@@ -2450,6 +2878,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Delivery",
       "type": "error",
+      "title": "Bills stay in the Data folder and do not upload",
+      "title_hi": "Bill Data folder mein pade hain, upload nahi hote",
+      "pic": "nobill",
       "symptom": "Bills not delivering to BillFree — bills NOT uploading from Data folder",
       "cause": "Antivirus/firewall block, file permissions, or inactive MID.",
       "solution": [
@@ -2464,7 +2895,11 @@ export const KB = {
         "antivirus",
         "permissions",
         "mid",
-        "data folder"
+        "data folder",
+        "bill not uploading",
+        "data folder empty",
+        "bill undelivered",
+        "upload undelivered"
       ],
       "level": "L1",
       "images": [],
@@ -2481,6 +2916,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Delivery",
       "type": "error",
+      "title": "Bill uploads, but the customer does not get it",
+      "title_hi": "Bill upload hota hai, par customer ko nahi milta",
+      "pic": "nobill",
       "symptom": "Bills not reaching the customer although files ARE uploading fine (present in Data folder, reaching the server) - delivery fails after upload",
       "cause": "Large PDF size (upload timeout) or wrong POS configured in backend (L2: needs log/backend analysis if steps below don't resolve).",
       "solution": [
@@ -2501,7 +2939,12 @@ export const KB = {
         "customer not receiving",
         "delivery fails after upload",
         "data folder has files",
-        "server side"
+        "server side",
+        "whatsapp missing",
+        "bill not received",
+        "message not received",
+        "bill undelivered",
+        "whatsapp undelivered"
       ],
       "level": "L2",
       "images": [],
@@ -2516,6 +2959,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Delivery",
       "type": "error",
+      "title": "BillFree popup does not come after saving a bill",
+      "title_hi": "Bill save karne par popup nahi aata",
+      "pic": "popup",
       "symptom": "BillFree popup not appearing after saving a bill",
       "cause": "Service stuck, AV quarantine, wrong printer, inactive MID, or Tally TDL not loaded.",
       "solution": [
@@ -2538,7 +2984,10 @@ export const KB = {
         "mobile number",
         "enter mobile number",
         "bill saved",
-        "after saving bill"
+        "after saving bill",
+        "popup missing",
+        "popup not showing",
+        "popup nahi aa raha"
       ],
       "level": "L1",
       "images": [],
@@ -2555,6 +3004,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printing",
       "type": "printing",
+      "title": "Web software in Chrome: A5 bill comes in the wrong direction",
+      "title_hi": "Chrome mein A5 landscape bill portrait aata hai",
+      "pic": "turned",
       "symptom": "Web POS on Chrome using A5 landscape, but digital bill shows A5 portrait",
       "cause": "Browser rendering/config issue.",
       "solution": [
@@ -2585,6 +3037,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printing",
       "type": "error",
+      "title": "Nothing prints on an all-in-one (MFP) printer",
+      "title_hi": "All-in-one printer se print nahi nikalta",
+      "pic": "noprint",
       "symptom": "Print not coming — file forwarding to customer's printer but not printing (MFP printer)",
       "cause": "Borderless/paper type setting on MFP.",
       "solution": [
@@ -2602,7 +3057,8 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/ci-mfp-noprint-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 2
         }
       ],
       "last_verified": "2026-05",
@@ -2617,6 +3073,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printing",
       "type": "error",
+      "title": "3-inch print is cut on the right side",
+      "title_hi": "Print right side se kat raha hai",
+      "pic": "cutright",
       "symptom": "Print comes but cuts from the RIGHT side (3-inch bill)",
       "cause": "The right edge is clipped. Usually the BillFree AutoPrintMode setting - but it can also APPEAR after AutoPrintMode is turned off, because the print then relies on the Windows paper size (form), and if that form does not match the 3-inch bill width the right side overflows and clips.",
       "solution": [
@@ -2643,7 +3102,18 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/ci-rightcut-1.jpg",
-          "caption": "BillFree Config - Custom Scaling: reduce Y-height / adjust Left Margin to pull content in and fix a right-cut."
+          "caption": "BillFree Config - Custom Scaling: reduce Y-height / adjust Left Margin to pull content in and fix a right-cut.",
+          "step": 3
+        },
+        {
+          "src": "kb-images/config-autoprint-no.png",
+          "caption": "BillFree Configuration: AutoPrintMode = No",
+          "step": 1
+        },
+        {
+          "src": "kb-images/win-new-paper-size.svg",
+          "caption": "Print Server Properties, Forms tab",
+          "step": 2
         }
       ],
       "last_verified": "2026-08",
@@ -2662,6 +3132,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Display",
       "type": "error",
+      "title": "BillFree popup is cut, too big or too small",
+      "title_hi": "Popup kata hua, bahut bada ya chhota dikhta hai",
+      "pic": "zoom",
       "symptom": "BillFree popup not showing properly due to display scaling",
       "cause": "High DPI scaling (125/150/175%).",
       "solution": [
@@ -2677,17 +3150,22 @@ export const KB = {
         "dpi",
         "popup",
         "display",
-        "compatibility"
+        "compatibility",
+        "screen zoom",
+        "display zoom",
+        "popup window cut off"
       ],
       "level": "L1",
       "images": [
         {
           "src": "kb-images/ci-scaling-1.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 0
         },
         {
           "src": "kb-images/ci-scaling-2.jpg",
-          "caption": ""
+          "caption": "",
+          "step": 5
         }
       ],
       "last_verified": "2026-05",
@@ -2701,8 +3179,11 @@ export const KB = {
       "category": "Common Issue",
       "system": "RDP",
       "type": "error",
-      "level": "L1",
+      "title": "Remote desktop: BillFree printer does not work",
+      "title_hi": "Remote desktop par BillFree printer kaam nahi karta",
+      "pic": "remote",
       "symptom": "Remote Desktop (RDP / client-server) setup: BillFree printer does not redirect into the RDP session, the HP BillFree printer will not install, or the BillFree logs show 'invalid file' / a 0 KB file even though the printer is redirected",
+      "level": "L1",
       "cause": "In an RDP setup the POS runs on the SERVER, while the BillFree utility + BillFree printer are on the CLIENT PC - so every bill has to travel back to the client through printer redirection. Three field failures: (1) the bundled HP-driver BillFree printer will not install on the client, (2) it installs but does not redirect into the RDP session, (3) it redirects but the job arrives broken - the BillFree log shows 'invalid file' and a 0 KB file, so no digital bill is created. Field practice: for A4 / A5 bills the Microsoft XPS Class Driver redirects in real time; TSPrint (server + client) fixes redirection failures AND the invalid / 0 KB file problem - the file then arrives correctly.",
       "solution": [
         "CONFIRM THE SETUP: the POS opens through Remote Desktop (mstsc / a server), and BillFree is installed on the client PC where the customer sits. Inside the RDP session open Printers & scanners: BillFree should appear as 'BillFree (redirected N)'. Missing = redirection problem. Present, but no digital bill and the BillFree log shows 'invalid file' / 0 KB = broken file - go straight to TSPrint.",
@@ -2749,11 +3230,13 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/ci-rdp-1.jpg",
-          "caption": "TSPrint Client Options > General: Default printer = BillFree, keep 'Map settings' ticked, leave 'Print as image' and 'Fit to page' unticked."
+          "caption": "TSPrint Client Options > General: Default printer = BillFree, keep 'Map settings' ticked, leave 'Print as image' and 'Fit to page' unticked.",
+          "step": 7
         },
         {
           "src": "kb-images/ci-rdp-2.jpg",
-          "caption": "TSPrint Client Options > Redirection: tick the BillFree printer (and the physical printer if needed); keep 'Always map default printer' ticked."
+          "caption": "TSPrint Client Options > Redirection: tick the BillFree printer (and the physical printer if needed); keep 'Always map default printer' ticked.",
+          "step": 7
         }
       ],
       "last_verified": "2026-09",
@@ -2771,6 +3254,8 @@ export const KB = {
       "category": "Reference",
       "system": "Escalation",
       "type": "reference",
+      "title": "When to send a case to L2 or L3",
+      "title_hi": "Case L2 ya L3 ko kab bhejein",
       "symptom": "Escalation matrix — when to escalate L1 / L2 / L3",
       "cause": "Tiered support model.",
       "solution": [
@@ -2784,7 +3269,9 @@ export const KB = {
         "l1",
         "l2",
         "l3",
-        "bug report"
+        "bug report",
+        "escalate ticket",
+        "when to escalate"
       ],
       "level": "L1",
       "images": [],
@@ -2802,6 +3289,8 @@ export const KB = {
       "category": "Reference",
       "system": "Verification",
       "type": "reference",
+      "title": "Check these 7 things first",
+      "title_hi": "Sabse pehle ye 7 cheezein check karein",
       "symptom": "Universal verification checklist (run before troubleshooting)",
       "cause": "Baseline health check.",
       "solution": [
@@ -2833,6 +3322,8 @@ export const KB = {
       "category": "Reference",
       "system": "Glossary",
       "type": "reference",
+      "title": "Meaning of BillFree words",
+      "title_hi": "BillFree ke shabdon ka matlab",
       "symptom": "Glossary of BillFree terms",
       "cause": "Terminology reference.",
       "solution": [
@@ -2851,7 +3342,12 @@ export const KB = {
       "tags": [
         "glossary",
         "terms",
-        "definitions"
+        "definitions",
+        "short forms",
+        "full form",
+        "abbreviation",
+        "meaning",
+        "matlab"
       ],
       "level": "L1",
       "images": [],
@@ -2868,6 +3364,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printing",
       "type": "error",
+      "title": "QR code does not print through BillFree",
+      "title_hi": "BillFree se print mein QR code khali aata hai",
+      "pic": "qr",
       "symptom": "QR / UPI 2D code prints blank via BillFree Forward Print, but prints fine when printing directly on the merchant's own printer",
       "cause": "The QR is a DYNAMIC IMAGE the POS writes per bill and Crystal Reports loads by file name at render time (e.g. UPIQRCodeImageName in a Marg .rpt). BillFree captures the job correctly (the QR DOES appear on the WhatsApp digital bill), but its Forward Print step re-renders / re-spools to the physical printer and the per-bill QR image is gone by then, so it prints blank. A linear barcode on the same receipt keeps printing because it is a FONT (e.g. IDAutomation) with no file dependency. On a THERMAL printer the tell is sharper: fonts print but images drop = the job is going out in text mode, not raster.",
       "solution": [
@@ -2910,6 +3409,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Tally",
       "type": "error",
+      "title": "Tally: BillFree cannot read the bill (Bitmap Mode)",
+      "title_hi": "Tally ka bill BillFree padh nahi pa raha",
+      "pic": "data",
       "symptom": "Tally (Universal) bill is not readable / not parsing - the whole invoice comes through as an image, so BillFree can't auto-read the mobile number or fields",
       "cause": "In Tally Prime's Print Configuration, 'Use Bitmap Mode to print' is set to Yes. Bitmap mode sends the invoice to the printer as a flat raster IMAGE instead of selectable text, so the BillFree Universal virtual printer captures a picture with no readable text fields (mobile number, amount, items) to parse.",
       "solution": [
@@ -2932,7 +3434,9 @@ export const KB = {
         "print configuration",
         "field not captured",
         "blank data",
-        "format issue"
+        "format issue",
+        "bill as image",
+        "bill as photo"
       ],
       "level": "L1",
       "last_verified": "2026-07",
@@ -2951,15 +3455,18 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/tally-bitmap-mode-1.jpg",
-          "caption": "Tally print screen - choose P: Print > Configuration to open Print Configuration."
+          "caption": "Tally print screen - choose P: Print > Configuration to open Print Configuration.",
+          "step": 2
         },
         {
           "src": "kb-images/tally-bitmap-mode-2.jpg",
-          "caption": "Advanced Configurations: 'Use Bitmap Mode to print' is Yes - this is the cause (bill goes as an image, BillFree can't parse it)."
+          "caption": "Advanced Configurations: 'Use Bitmap Mode to print' is Yes - this is the cause (bill goes as an image, BillFree can't parse it).",
+          "step": 3
         },
         {
           "src": "kb-images/tally-bitmap-mode-3.jpg",
-          "caption": "The fix: set 'Use Bitmap Mode to print' to No, then reprint."
+          "caption": "The fix: set 'Use Bitmap Mode to print' to No, then reprint.",
+          "step": 4
         }
       ]
     },
@@ -2968,6 +3475,8 @@ export const KB = {
       "category": "POS Integration",
       "system": "Tally",
       "type": "howto",
+      "title": "Tally: digital bill says Invoice, not Tax Invoice",
+      "title_hi": "Digital bill par Tax Invoice ki jagah Invoice likha hai",
       "symptom": "Tally (API integration) digital bill shows 'Invoice' instead of 'Tax Invoice' as the header title",
       "cause": "The digital bill's header title is taken from Tally Prime's Print Configuration > Header Information > Title. If that Title is set to 'Invoice' (or left at a default), the BillFree digital bill shows 'Invoice' instead of 'Tax Invoice'.",
       "solution": [
@@ -3001,11 +3510,13 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/tally-invoice-title-1.jpg",
-          "caption": "Header Information dialog - set Title to 'Tax Invoice'."
+          "caption": "Header Information dialog - set Title to 'Tax Invoice'.",
+          "step": 4
         },
         {
           "src": "kb-images/tally-invoice-title-2.jpg",
-          "caption": "Print Configuration > Header Information > Title = Tax Invoice."
+          "caption": "Print Configuration > Header Information > Title = Tax Invoice.",
+          "step": 3
         }
       ]
     },
@@ -3014,6 +3525,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "howto",
+      "title": "Which printer driver to use, and how to add a long paper size",
+      "title_hi": "Kaun sa driver lagayein, lamba paper size kaise banayein",
+      "pic": "size",
       "symptom": "Which driver to use for the BillFree virtual printer, how to install it, and how to make a custom (long) paper size for thermal / long bills",
       "cause": "The BillFree 'printer' is a virtual CAPTURE printer - the POS prints to it and BillFree grabs the job as XPS to build the digital bill. The right base driver depends on the setup (local vs RDP / printer redirection) and the receipt length, and long or thermal bills need a custom paper size so nothing is clipped.",
       "solution": [
@@ -3081,6 +3595,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printing",
       "type": "printing",
+      "title": "Long bill prints in two parts",
+      "title_hi": "Lamba bill do hisson mein print hota hai",
+      "pic": "split",
       "symptom": "Long bill prints in two parts / splits across pages on a 3-inch (thermal) printer - digital bill is full and correct",
       "cause": "The physical printer's paper size (form) LENGTH is set too short for a long bill, so the print overflows onto a second part/page. The digital bill is full because BillFree rebuilds it from the parsed data - so the split is purely the printer's paper-length limit, not a BillFree problem.",
       "solution": [
@@ -3123,6 +3640,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printing",
       "type": "reference",
+      "title": "Black bar on the total in the preview",
+      "title_hi": "Preview mein total par kaali patti dikhti hai",
+      "pic": "blackbar",
       "symptom": "Black bar / black cross over the total row in the local XPS capture or digital-bill preview - but the customer's actual bill is clean",
       "cause": "The POS template's dark or blended total-row background renders as a solid black fill when Firefox prints it to the virtual printer. It affects ONLY the local capture/preview. BillFree rebuilds the customer's digital bill from parsed text, so the delivered WhatsApp bill is clean.",
       "solution": [
@@ -3159,6 +3679,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Web POS",
       "type": "setup",
+      "title": "Web software in Chrome: BillFree cannot read the bill",
+      "title_hi": "Chrome wale software ka bill BillFree padh nahi pata",
+      "pic": "data",
       "symptom": "Web / browser-based POS (softwave, shopwave, any dashboard POS): BillFree cannot parse the bill in Chrome - no readable XPS, mobile number not auto-picking",
       "cause": "Chromium browsers (Chrome, Edge, Brave, Opera) rasterize the print job sent to a virtual printer, so the XPS contains no text runs for BillFree to parse. Firefox (Gecko) prints text-natively and produces parseable XPS. These are the only two browser engines on Windows - there is no third option to try.",
       "solution": [
@@ -3186,7 +3709,9 @@ export const KB = {
         "mobile not picking",
         "parsing rules",
         "browser",
-        "developer spec"
+        "developer spec",
+        "webpos integration",
+        "browser pos integration"
       ],
       "level": "L1",
       "last_verified": "2026-08",
@@ -3206,6 +3731,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "error",
+      "title": "The software closes when you print to BillFree",
+      "title_hi": "BillFree par print dete hi software band ho jata hai",
+      "pic": "crash",
       "symptom": "Printing to the BillFree printer crashes / closes the application (Tally - and even Notepad) while the normal printer works fine",
       "cause": "If ANY app crashes when printing to the BillFree printer but the physical printer works, the driver is not the cause - the common component is BillFree's print processor / port monitor throwing an exception inside the print callback. Event Viewer shows Application Error, exception 0xc000041d (STATUS_FATAL_USER_CALLBACK_EXCEPTION) in KERNELBASE.dll - KERNELBASE is only where it surfaces, not the culprit. Typical on Windows 7 x64 after driver experiments leave a corrupt install.",
       "solution": [
@@ -3249,6 +3777,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printing",
       "type": "reference",
+      "title": "Print looks wrong: start here",
+      "title_hi": "Print galat hai? Yahan se shuru karein",
+      "pic": "cut",
       "symptom": "Print looks wrong? START HERE - printing triage: cut left / cut right / cut bottom / splits in two / wrong size / wrong printer / nothing prints / app crashes on print",
       "cause": "Printing problems fall into a few distinct buckets with different fixes. This router sends you to the right record fast. The one check that applies to ALL of them: compare the DIGITAL bill with the PAPER. If the digital bill is fine and only the physical print is wrong, the cause is the printer paper size/form or the report layout - NOT BillFree.",
       "solution": [
@@ -3257,7 +3788,7 @@ export const KB = {
         "Cut on the RIGHT edge => ci-rightcut (AutoPrintMode = NO, then a custom paper size / form).",
         "Cut at the BOTTOM / last lines missing => ci-print-cutoff.",
         "Long bill SPLITS into two parts => ci-longbill-split (increase the form length).",
-        "Prints on A4 instead of 3-inch / wrong page size => ci-pagesize-a4a5, busy-3inch, marg-a4instead3. A5 problems => ci-pagesize-a5, ci-a5-portrait, logics-a5-landscape (Logics A5 landscape: set the customer printer to A4 Portrait). Two pages => busy-twopage (Busy), tally-twopage (Tally: \"continued to page number 2\", invoice height + top margin > page).",
+        "Prints on A4 instead of 3-inch / wrong page size => ci-pagesize-a4a5, busy-3inch, marg-a4instead3. A5 problems => ci-pagesize-a5, ci-a5-portrait, logics-a5-landscape (Logics A5 landscape: set the customer printer to A4 Portrait). Two pages => busy-twopage (Busy), tally-twopage (Tally: \"continued to page number 2\", invoice height + top margin is more than the page).",
         "Text too small / scaling wrong => ci-scaling. Remote Desktop: BillFree printer not redirecting, HP BillFree printer will not install, or 'invalid file' / 0 KB in the logs => ci-rdp (Microsoft XPS Class Driver for A4/A5, TSPrint server + client).",
         "Nothing prints from an MFP / inkjet => ci-mfp-noprint. Error 0x709 => ci-0x709. Printer will not install => ci-printer-install. Windows on a Mac (Parallels / Fusion: driver fails, no LPT port) => ci-mac-windows. BillFree will not stay the default printer (bills bypass BillFree) => ci-default-printer. Properties error => ci-printer-props.",
         "The POS is printing to the wrong printer => the per-POS select-printer records: busy-select-printer, tally-select-printer, gofrugal-select-printer, zorder-select, shopper-select, logics-select, drishti-select, monark-select, acme-printer, arnon-printer, eshopaid-windows.",
@@ -3283,7 +3814,11 @@ export const KB = {
         "default printer",
         "rdp",
         "0 kb",
-        "two pages"
+        "two pages",
+        "print missing",
+        "no print",
+        "print problem",
+        "printing issue"
       ],
       "level": "L1",
       "last_verified": "2026-08",
@@ -3334,6 +3869,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "howto",
+      "title": "Windows on a Mac: BillFree printer does not install",
+      "title_hi": "Mac par Windows hai, BillFree printer nahi lagta",
+      "pic": "install",
       "symptom": "Windows running on a Mac / MacBook (Parallels, VMware Fusion): BillFree HP printer driver will not install (InstallPrinter error 0x800f0214 'The specified path does not contain any applicable device INFs'), no LPT1 port in the port list, and BillFree cannot be set as the default printer (the customer's own printer stays default)",
       "cause": "On an Apple-silicon Mac (M1-M4) Windows 11 is the ARM64 edition, which cannot load x64 printer drivers - so InstallPrinter (which installs the bundled HP driver from its x64/x86 folder and binds it to LPT1:) fails, and the VM may have no LPT1: port at all. Separately, Parallels 'Synchronize default printer' and Windows 'Let Windows manage my default printer' keep switching the default back to the Mac / customer printer, so bills silently bypass BillFree. Field fix (Sep 2026, Windows 11 on a MacBook): the HP driver would not install and there was no LPT port, so the BillFree printer was added manually on the Microsoft XPS Class Driver (in-box, installs on ARM) bound to a Standard TCP/IP port with a dummy IP (10.0.0.1). The default printer still would not stick - see ci-default-printer.",
       "solution": [
@@ -3347,7 +3885,7 @@ export const KB = {
         "After adding (TCP/IP dummy port): printer properties > Ports > Configure Port > UNTICK 'SNMP Status Enabled' so Windows does not poll the fake IP and mark BillFree Offline. To move an existing printer to a port: Ports tab > tick the port > Apply (or Admin PowerShell: Set-Printer -Name \"BillFree\" -PortName \"<port name>\"). Restart the Print Spooler afterwards.",
         "WORK OFFLINE (match the official installer): BillFree's own InstallPrinter sets the printer to Work Offline, so set it the same way on a manual install - Admin CMD:  rundll32 printui.dll,PrintUIEntry /Xs /n \"BillFree\" Attributes WorkOffline . The 'Offline' status is normal for the BillFree printer - never switch it back online.",
         "SET BILLFREE AS DEFAULT: first confirm BillFree shows in Printers & scanners with no driver error (a printer whose driver failed cannot become the default). Turn OFF 'Let Windows manage my default printer' > BillFree > Set as default. If the click does nothing or it keeps switching back to the customer's own printer (field case - the simple fix did not hold) => follow ci-default-printer: diagnose write vs reset, untick BOTH Parallels 'Synchronize default printer' and 'Share Mac printers with Windows', lock LegacyDefaultPrinterMode = 1, add the startup backstop - or simply select BillFree inside the POS's own printer setting. EXCEPTION (field, Sep 2026): if the customer's physical printer reaches Windows only as a 'Parallels Shared Printer' (e.g. HP Laser 108w on a Mac) and it is the Fwd Target Printer, keep 'Share Mac printers with Windows' ON - untick only 'Synchronize default printer', then use the startup backstop or select BillFree inside the POS.",
-        "PHYSICAL (THERMAL) PRINTER: plug it into the Mac, then Parallels > Devices > USB & Bluetooth > connect it to WINDOWS and install its Windows driver. Use that printer as Fwd Target Printer. Avoid the Mac-shared copy of the printer - it prints through a generic driver and often gets the 3-inch width wrong. An A4 laser shared from the Mac (shows Type: Parallels Shared Printer) prints correctly and can stay the Fwd Target - the generic-driver risk is mainly for 3-inch thermal.",
+        "PHYSICAL PRINTER (THERMAL): plug it into the Mac, then Parallels > Devices > USB & Bluetooth > connect it to WINDOWS and install its Windows driver. Use that printer as Fwd Target Printer. Avoid the Mac-shared copy of the printer - it prints through a generic driver and often gets the 3-inch width wrong. An A4 laser shared from the Mac (shows Type: Parallels Shared Printer) prints correctly and can stay the Fwd Target - the generic-driver risk is mainly for 3-inch thermal.",
         "BILLFREE CONFIGURATION: Target Printer = BillFree, Forward Print Job = Yes, Fwd Target Printer = the thermal printer connected in the previous step. Save.",
         "LIMIT: the Microsoft XPS Class Driver supports Letter/A4 only, so bills longer than ~11 inches get cut (digital and print) - see ci-longbill-split / ci-printer-driver. For long bills on an ARM Mac, check Add a printer > driver screen > 'Windows Update' for HP DesignJet T2600 / T530 V4: only drivers that appear there can install on ARM.",
         "VERIFY: print from Notepad to BillFree -> a PDF + JSON appears in C:\\BillFree\\Data -> the digital bill arrives -> the paper copy prints. Then print one REAL 3-inch bill from the POS: if the thermal copy is cut on the right or shrunk, fix the paper size (ci-rightcut / ci-printer-driver). Finally restart Windows and confirm BillFree is STILL the default printer (proves the Parallels sync is off).",
@@ -3427,6 +3965,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Printer",
       "type": "error",
+      "title": "BillFree does not stay the default printer",
+      "title_hi": "BillFree default printer nahi ban raha ya badal jata hai",
+      "pic": "choose",
       "symptom": "Cannot set BillFree as the default printer - clicking 'Set as default' does nothing, or the default keeps switching back to the customer's own printer (Windows 11, Windows on Mac / Parallels, Remote Desktop)",
       "cause": "Two different failures look identical: (1) Windows CANNOT WRITE the default (permission on the user's registry 'Windows' key - often silent, sometimes error 0x709), or (2) something RESETS it right after you set it: Windows 11 'Let Windows manage my default printer' (makes the last-used printer default), Parallels 'Synchronize default printer' / Mac printer sharing (re-applies the Mac's default), or a Remote Desktop session (makes the client's printer the default at login). Why it matters: if BillFree is not the printer the POS prints to, bills go straight to the physical printer and NO digital bill is created - nothing looks broken. Field case (Sep 2026, Windows 11 on a MacBook): the plain 'Set as default' click did not hold.",
       "solution": [
@@ -3469,7 +4010,13 @@ export const KB = {
         "parallels shared printer"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-printer-menu.svg",
+          "caption": "Right-click the printer",
+          "step": 7
+        }
+      ],
       "last_verified": "2026-09",
       "visibility": "public",
       "related": [
@@ -3486,6 +4033,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Tally",
       "type": "printing",
+      "title": "Tally: one bill comes in two pages",
+      "title_hi": "Tally ka ek bill do page mein aata hai",
+      "pic": "twopage",
       "symptom": "Tally Prime: one bill comes in TWO pages (digital bill / PDF export / print) - page 1 says \"continued to page number 2\" and the Total, amount in words, bank details and signature move to page 2, even for a bill with only a few items",
       "cause": "Tally lays out the invoice using its own Export / Print Configuration, not the paper. If Top Margin + Height of the invoice is larger than the page (A4 = 11.69 in), the footer no longer fits on page 1 and Tally pushes it to a second page. Common with letterhead formats: a large Top Margin (e.g. 1.75 in) is kept for the printed header, while the invoice height is left at a full-page value (e.g. 11.80 in, taller than A4 itself). Same rule across the width: Left Margin + Width must fit the page width (A4 = 8.27 in). Number of copies above 1 also adds extra pages. Applies to Tally API integration (the BillFree TDL builds the PDF with Tally's own engine) and to Universal / printed bills. Field-verified Oct 2026 (Tally Prime API, A4 jewellery letterhead): reducing the invoice height in the EXPORT Configuration (Alt+E > Configure) fixed it - bill came on one page; the Print Configuration was not the cause.",
       "solution": [
@@ -3544,6 +4094,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Tally",
       "type": "error",
+      "title": "Tally: BillFree TDL does not show Loaded",
+      "title_hi": "Tally mein BillFree TDL load nahi ho raha",
+      "pic": "install",
       "symptom": "Tally: BillFree TDL added (BillFreeTallyApi.tcp / BilltransferPrime.tcp / BillFreeUniTallyPrime.tcp) but it does not show LOADED - status stays not loaded / error, the BillFree menu or \"send invoice to BillFree\" popup never appears",
       "cause": "Tally loads a compiled TDL (.tcp) only after checking the licence on that PC. If the licence information stored locally is stale or out of sync (TSS renewed, licence moved or reactivated, PC changed), Tally refuses to load the TDL even though the path is correct. Field-verified Oct 2026 (Tally API integration): updating the Tally licence info by signing in with the merchant's Tally ID and password made the TDL load. Other, simpler causes to rule out: wrong file path, \"Load TDLs on startup\" = No, or the wrong TDL for the Tally version (ERP 9 vs Prime).",
       "solution": [
@@ -3596,6 +4149,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Universal Utility",
       "type": "error",
+      "title": "Bill amount is wrong in BillFree",
+      "title_hi": "BillFree mein bill ka amount galat aata hai",
+      "pic": "data",
       "symptom": "Universal parsing (Crystal Reports, GoFrugal and other POS; Net Amount value above or below its label): Bill Amount is wrong or different on every bill (picks the gross / MRP total or a label instead of the net amount), although the mobile number, invoice number and date parse fine",
       "cause": "BillFree reads the XPS text as lines, and Bill Amount rules that use line OFFSETS (e.g. \"Terms & Conditions\" -2, \"Total\" -2, \"Total T\" +1) only work if the lines always come in the same order. The Total row of a report is several separate text objects on the same height (label \"Total\", qty + gross \"0 6425\", the net amount \"4,800\", a symbol \"T\"), and the order they are written into the XPS can change from bill to bill (gross before or after the amount, \"Total\" and \"T\" merged on one line or split). An offset then lands on the gross line, on \"Total\", or on an unrelated number, so the amount keeps changing. Fields that parse reliably (Inv.No. :, DT :) do so because the label and the value are in ONE line. Field-verified Oct 2026 (Crystal Reports 8 estimate report): putting a label and the net amount in a single text object and reading it with a keyword rule fixed it on every bill. Same pattern in GoFrugal (Nov 2026): the label \"Total            :\" and the amount were separate lines and the amount came sometimes above, sometimes below the label; offset rules (+1 / -1 / -4) kept missing it. Fixed in Easy Print Designer. Dec 2026 variant: the Net Amount value appeared above its label on some bills and below (one or two lines) on others, with the rupee sign printed as a separate \"`\" line; offset rows could not cover it reliably. Reading the amount from the payment line (\"by Card 2700.00\") fixed it.",
       "solution": [
@@ -3674,6 +4230,9 @@ export const KB = {
       "category": "POS Integration",
       "system": "Logics",
       "type": "printing",
+      "title": "Logics: A5 landscape bill prints wrong",
+      "title_hi": "Logics ka A5 landscape bill galat print hota hai",
+      "pic": "turned",
       "symptom": "Logics ERP: the bill format is A5 landscape and the BillFree printer is set to A4 landscape, but the print comes out wrong on the customer's printer (alignment / orientation) - fixed by setting the customer's own printer to A4 Portrait",
       "cause": "Three page settings are involved and they did not agree: the POS bill format (A5 landscape), the BillFree capture page (A4 landscape) and the customer's physical printer paper setting. Field fix (Logics, A5 landscape format): set the customer's printer paper to A4 with orientation PORTRAIT - the print then came out correct, with the POS (A5 landscape) and BillFree (A4 landscape) left unchanged. Likely mechanism (not verified): office printers feed an A4 sheet portrait and the driver rotates a landscape page to suit; if the printer's own setting is landscape or another size the forwarded job gets rotated or scaled a second time. The exact symptom (cut / rotated / shifted) was not recorded for this case - add it when seen again.",
       "solution": [
@@ -3705,7 +4264,13 @@ export const KB = {
         "forward print"
       ],
       "level": "L1",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-printer-menu.svg",
+          "caption": "Right-click the printer",
+          "step": 2
+        }
+      ],
       "last_verified": "2026-11",
       "visibility": "public",
       "related": [
@@ -3721,6 +4286,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Delivery",
       "type": "error",
+      "title": "Error 403: bills do not upload from one internet connection",
+      "title_hi": "Ek internet se bill upload nahi hote, 403 aata hai",
+      "pic": "nobill",
       "symptom": "Bills stuck in C:\\BillFree\\Data and not uploading on ONE network only - the billfree.in website itself shows \"403 Forbidden\" on that network, but works on another network / mobile hotspot",
       "cause": "BillFree's servers sit behind an AWS load balancer with a firewall (AWS WAF). If that firewall blocks the merchant's public IP - for example a rate-based rule tripped by repeated upload retries, an IP-reputation list (shared ISP IPs), or a manual block list - every request from that network gets 403, so both the website and the Universal utility uploads fail and files stay in the Data folder. Proof that it is BillFree's side and not the PC / ISP: `curl -I https://billfree.in` returns \"HTTP/1.1 403 Forbidden\" with header \"Server: awselb/2.0\" (only the AWS load balancer sends this), DNS resolves to BillFree's real IPs, and the same PC works after switching network. Field-verified Dec 2026: website and uploads worked again as soon as the network (public IP) was changed. Which WAF rule blocked the IP was not confirmed - that needs the AWS logs.",
       "solution": [
@@ -3761,7 +4329,13 @@ export const KB = {
         "release renew"
       ],
       "level": "L2",
-      "images": [],
+      "images": [
+        {
+          "src": "kb-images/win-start-admin.svg",
+          "caption": "Open a program as administrator",
+          "step": 2
+        }
+      ],
       "last_verified": "2026-12",
       "visibility": "public",
       "related": [
@@ -3775,13 +4349,16 @@ export const KB = {
       "category": "POS Integration",
       "system": "Tally",
       "type": "setup",
+      "title": "Tally: many branches, each with its own MID",
+      "title_hi": "Tally mein kai branch, har branch ka alag MID",
+      "pic": "branches",
       "symptom": "Tally API integration: one merchant runs several companies (or godowns / invoice series) in the same Tally and each branch's digital bills must go to its OWN MID and be delivered under that branch's name - how to set it up (HO / parent MID, Store Identifier, Has Multiple Companies, Company Name Keyword)",
       "cause": "By default every bill from one Tally goes to the single MID configured. For a multi-branch merchant, BillFree has to tell the branches apart from something in the bill and match it to a MID. Field practice (Dec 2026): create one MID per branch, map them under the merchant's HO / parent MID, and in the backend POS Selection set Has Multiple Companies = Yes on the HO / parent MID, and put each branch's own identifier in Company Name Keyword of that actual merchant (branch) MID; in Tally the BillFree Configuration screen decides WHICH value is used to separate the branches (Store Identifier). The bill is then added to that branch's MID and delivered with that branch's name. The same backend field (Company Name Keyword) is also used for Universal setups, where the identifier is fetched by a parsing rule instead of Tally's Store Identifier - see universal-multi-store.",
       "solution": [
         "DECIDE HOW THE BRANCHES DIFFER in Tally - this is the Store Identifier. The Tally BillFree Configuration screen offers: Not Applicable (single store - default), Company Name (each branch is a separate company in the same Tally), Godown Name (branches are godowns of one company), Invoice Number (branches are told apart by the invoice number / series).",
-        "BACKEND - MIDS: create a Parent ID (called the HO ID) for the merchant and one MID for each branch, and map every branch MID to that Parent ID (the exact backend screen for the mapping was not captured - add it here when seen). Keep a list: branch name -> MID -> its exact Company Name / Godown Name / invoice series.",
-        "BACKEND - HO / PARENT MID, POS Selection screen: System Used = Tally and Has Multiple Companies = Yes (it is No by default). CONFIRMED (Dec 2026): this Yes is set on the HO / parent MID.",
-        "BACKEND - EACH ACTUAL MERCHANT (BRANCH) MID, same POS Selection screen: in Company Name Keyword enter THAT branch's own Store Identifier value, copied exactly from Tally - the company name, the godown name or the invoice number text, whichever option you use in Tally. If one branch has more than one value, separate them with || (the field itself says \"separate using ||\"). CONFIRMED (Dec 2026): the keyword goes on the actual merchant MID, not on the HO MID.",
+        "BACKEND MIDS: create a Parent ID (called the HO ID) for the merchant and one MID for each branch, and map every branch MID to that Parent ID (the exact backend screen for the mapping was not captured - add it here when seen). Keep a list: branch name -> MID -> its exact Company Name / Godown Name / invoice series.",
+        "BACKEND, HO / PARENT MID: on the POS Selection screen set System Used = Tally and Has Multiple Companies = Yes (it is No by default). CONFIRMED (Dec 2026): this Yes is set on the HO / parent MID.",
+        "BACKEND, EACH BRANCH MID: on the same POS Selection screen, in Company Name Keyword enter THAT branch's own Store Identifier value, copied exactly from Tally - the company name, the godown name or the invoice number text, whichever option you use in Tally. If one branch has more than one value, separate them with || (the field itself says \"separate using ||\"). CONFIRMED (Dec 2026): the keyword goes on the actual merchant MID, not on the HO MID.",
         "TALLY LOGIN: Gateway of Tally > BillFree > 1 : Login - log in with the HO / Parent ID, not with a branch MID. CONFIRMED (Dec 2026): the integration is set up once with the HO / Parent ID, and each bill is then sent under its actual branch MID and that branch's name, using the Store Identifier match.",
         "TALLY: Gateway of Tally > BillFree > 2 : Configuration (menu 'Billfree Integration'). Set Store Identifier to the option chosen in step 1 (Company Name / Godown Name / Invoice Number); it is Not Applicable by default. The other settings on that screen (Discount Ledger, Page Size and Orientation for Sales and POS, Show Ledger In POS, Show BillFree Pop-up?, Collect Profile?) are unrelated to the branch split. Press Enter / Accept to save.",
         "TEST: with the TDL loaded and logged in (tally-api-tdl), save one bill from EACH branch with a test mobile number and answer Yes to the BillFree popup. Check in the backend that every bill landed in its own branch MID and that the WhatsApp message shows that branch's name - not the HO name and not another branch.",
@@ -3821,19 +4398,23 @@ export const KB = {
       "images": [
         {
           "src": "kb-images/tally-multi-company-1.jpg",
-          "caption": "Gateway of Tally > BillFree"
+          "caption": "Gateway of Tally > BillFree",
+          "step": 5
         },
         {
           "src": "kb-images/tally-multi-company-2.jpg",
-          "caption": "Billfree Integration menu > 2 : Configuration"
+          "caption": "Billfree Integration menu > 2 : Configuration",
+          "step": 5
         },
         {
           "src": "kb-images/tally-multi-company-3.jpg",
-          "caption": "Store Identifier: Not Applicable / Company Name / Godown Name / Invoice Number"
+          "caption": "Store Identifier: Not Applicable / Company Name / Godown Name / Invoice Number",
+          "step": 6
         },
         {
           "src": "kb-images/tally-multi-company-4.jpg",
-          "caption": "Backend POS Selection fields (sample shows System Used = Universal; choose Tally here). HO MID: Has Multiple Companies = Yes. Branch MID: Company Name Keyword."
+          "caption": "Backend POS Selection fields (sample shows System Used = Universal; choose Tally here). HO MID: Has Multiple Companies = Yes. Branch MID: Company Name Keyword.",
+          "step": 3
         }
       ],
       "last_verified": "2026-12",
@@ -3851,15 +4432,18 @@ export const KB = {
       "category": "Core Setup",
       "system": "Universal Utility",
       "type": "setup",
+      "title": "Many branches with the same bill format (Universal)",
+      "title_hi": "Kai branch, ek jaisa bill format (Universal)",
+      "pic": "branches",
       "symptom": "Universal setup: one merchant has several stores / companies / branches that print the SAME invoice format through BillFree - how to send each branch's digital bills to its own MID (HO / parent MID + Store Identifier)",
       "cause": "With the Universal print-capture setup every PC sends its bills to the one MID entered in the BillFree Configuration. When several branches share one invoice format, nothing in the format tells BillFree which branch a bill belongs to, so a value that is unique to each branch must be configured. Field practice (Dec 2026): use the merchant's HO / parent MID with one child MID per branch, and in the Universal setup configure a Store Identifier whose value is the unique text of that organization - for example the invoice prefix or series. Because the invoice format (and so the parsing rules) is the same, only this identifier separates the branches. Clarified Dec 2026: the identifier is read from the bill by a parsing / data-fetching rule in the Universal config, and compared with the values in the backend Company Name Keyword (|| separated; on each branch's own MID, as confirmed for Tally) - the same backend field the Tally API setup uses.",
       "solution": [
         "CHECK WHEN YOU NEED IT: the merchant has more than one store / company and wants each branch's bills under its own MID and its own name, and the invoice format is the same for all branches. (Tally API integration has its own setup - see tally-multi-company.)",
         "FIND THE UNIQUE VALUE per branch in the printed invoice: the invoice prefix or series (e.g. a different letter code or number series for each branch). It must be different for every branch and never appear in another branch's bills.",
-        "BACKEND - MIDS: create one MID for each branch and map them under the merchant's HO / parent MID. Keep a list: branch -> MID -> unique prefix / series.",
+        "BACKEND MIDS: create one MID for each branch and map them under the merchant's HO / parent MID. Keep a list: branch -> MID -> unique prefix / series.",
         "UNIVERSAL CONFIG (parsing / data-fetching rules): while building the merchant's config on the server, add a rule that FETCHES the branch identifier from the bill - the invoice prefix / series text - the same way the Invoice Number rule works (Start Line Keyword, offsets, Keyword Before / After). CONFIRMED (Dec 2026): in Universal the branch is identified by this parsing rule - there is no Store Identifier option like the one in Tally. Check it with Download Sample XPS: the fetched value must be exactly the text you will put in the backend. Which Field Name in the rule dropdown is used for this identifier was not captured - add it here when seen.",
         "BACKEND KEYWORD (same field as Tally): in the POS Selection screen set Has Multiple Companies = Yes on the HO MID, and put each branch's unique value (invoice prefix / series) in Company Name Keyword of that branch's own MID (several values separated by ||). The keyword on the branch MID is confirmed for the Tally setup, which uses the same field; confirm it once on a Universal merchant. The bill is matched to the branch MID by comparing the value fetched by the parsing rule with these keywords. CONFIRMED (Dec 2026): Has Multiple Companies = Yes is set on the HO / parent MID.",
-        "BRANCH PC - MID: in the BillFree Configuration of the Universal setup enter the HO / Parent ID, not the branch MID, on the PC of every branch. CONFIRMED (Dec 2026). The parsing rule then decides which branch MID and name the bill is sent under.",
+        "MID ON THE BRANCH PC: in the BillFree Configuration of the Universal setup enter the HO / Parent ID, not the branch MID, on the PC of every branch. CONFIRMED (Dec 2026). The parsing rule then decides which branch MID and name the bill is sent under.",
         "TEST: print one bill per branch through the BillFree printer (PDF + JSON should appear in C:\\BillFree\\Data), answer the popup, and confirm in the backend that every bill landed in the right branch MID and that the WhatsApp message shows that branch's name.",
         "NOT YET CONFIRMED - ask backend / L2 before relying on it: (a) the exact Field Name of the identifier rule in the Universal config; (b) how the fetched value is compared with Company Name Keyword (whole value vs part of it; effect of Exact Match Company Name Yes / No); (c) that the keyword goes on each branch MID for Universal too, as confirmed for Tally; (d) what happens to a bill that matches no keyword; (e) what to do when the branches use DIFFERENT invoice formats (separate parsing rules per branch).",
         "IF A BILL GOES TO THE WRONG BRANCH: two branches share a prefix / series, the value was typed differently from the printed invoice (spaces, case, a leading zero), or the Universal PC has a branch MID instead of the HO / Parent ID in the BillFree Configuration. Compare the printed invoice number with the configured value character by character."
@@ -3908,6 +4492,9 @@ export const KB = {
       "category": "API Integration",
       "system": "Zoho",
       "type": "error",
+      "title": "Zoho: customer mobile number is missing",
+      "title_hi": "Zoho ke bill mein customer ka mobile number nahi aata",
+      "pic": "data",
       "symptom": "Zoho webhook fires and the invoice reaches BillFree, but the customer's mobile number is missing - in the webhook payload contact_persons_details (and contact_persons) is an empty array",
       "cause": "BillFree reads the customer's number from the invoice payload that Zoho sends. In the field payload (Zoho ERP, invoice created from retail POS, Dec 2026) every field that can carry a phone was empty: contact_persons_details [], contact_persons [], contact_persons_associated [], billing_address.phone \"\", shipping_address.phone \"\", customer_default_billing_address.phone \"\", email \"\", and customer_name was a plain name with no number. So the invoice carried no number at all and BillFree has nothing to show or send to. The webhook and the workflow rule themselves were fine (they fired). In the same account some customers were saved with a 10-digit number inside the customer NAME and some with a plain name only - an observation that the number may sit in the customer NAME for POS-created customers; not confirmed.",
       "solution": [
@@ -3955,6 +4542,9 @@ export const KB = {
       "category": "Common Issue",
       "system": "Universal Utility",
       "type": "error",
+      "title": "Mobile number comes on some bills only",
+      "title_hi": "Mobile number kuch bills mein aata hai, kuch mein nahi",
+      "pic": "data",
       "symptom": "Universal: the mobile number is picked up on some bills but not on others - the number sits on the same line as the \"Cust. Mob.\" label on one bill, on the line BELOW it on another and on the line ABOVE it on a third (the lines move up and down from bill to bill)",
       "cause": "BillFree reads the XPS text line by line, and the order of the lines is not fixed: the label and the number of the same row are separate text objects, so the number can come before or after its label. Mobile rules that use a single fixed offset (+1 or -1 from the label) only fit one of those layouts. In the field case (Dec 2026) two more mistakes made it worse: (1) the keyword in two rows was typed with one space (\"Cust. Mob. :\") while the bill text has two (\"Cust. Mob.  :\"), so those rows never matched at all; (2) a plain \"Mobile No.\" row with offset -1 copies the WHOLE text of the line above the label - a label or the customer name - instead of a number. Field-verified: replacing all mobile rows with ONE Mob. RegEx rule that covers a range of lines fixed it on every layout.",
       "solution": [
@@ -3991,7 +4581,9 @@ export const KB = {
         "parsing rules",
         "config",
         "download sample xps",
-        "universal"
+        "universal",
+        "mobile sometimes",
+        "number sometimes picked"
       ],
       "level": "L2",
       "images": [],
@@ -4008,6 +4600,9 @@ export const KB = {
   "schema": {
     "fields": [
       "id",
+      "title",
+      "title_hi",
+      "pic",
       "category",
       "system",
       "type",
@@ -4021,6 +4616,6 @@ export const KB = {
       "visibility",
       "related"
     ],
-    "notes": "id is immutable (join key for AI matches, deep links, feedback). last_verified=YYYY-MM. visibility: public|internal."
+    "notes": "id is immutable (join key for AI matches, deep links, feedback). last_verified=YYYY-MM. visibility: public|internal. title / title_hi = short name in English and Hinglish. images[].step: 0 = what it looks like, n = photo of step n, none = shown at the end; images[].note = warning under the photo. pic = name of a drawing in public/pics.js."
   }
 };

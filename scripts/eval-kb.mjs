@@ -51,36 +51,10 @@ for (const c of suite.cases) {
 }
 if (deadRefs) { console.error(`\n${deadRefs} case(s) reference records that no longer exist — fix evals/cases.json.`); process.exit(1); }
 
-// ---- offline scorer: transparent keyword overlap over weighted fields -------
-const STOP = new Set('a an the to in on of for and or is are it my we how do i you your be with not no there here this that at as set get'.split(' '));
-const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
-const toks = (s) => norm(s).split(' ').filter((t) => t.length > 1 && !STOP.has(t));
-
-function searchable(r) {
-  return {
-    symptom: toks(r.symptom).concat(toks(r.category)),
-    tags: (r.tags || []).flatMap(toks),
-    system: toks(r.system),
-    body: toks(r.cause).concat((r.solution || []).flatMap(toks)),
-  };
-}
-const INDEX = RECORDS.map((r) => ({ id: r.id, f: searchable(r) }));
-
-function rank(query) {
-  const qt = new Set(toks(query));
-  const scored = INDEX.map(({ id, f }) => {
-    let s = 0;
-    for (const t of qt) {
-      if (f.symptom.includes(t)) s += 5;
-      if (f.tags.includes(t)) s += 4;
-      if (f.system.includes(t)) s += 3;
-      if (f.body.includes(t)) s += 1;
-    }
-    return { id, s };
-  }).filter((x) => x.s > 0);
-  scored.sort((a, b) => b.s - a.s);
-  return scored;
-}
+// ---- offline scorer: the app's own ranker, so this measures what agents see ---
+await import('../public/search.js');
+const INDEX = globalThis.KBSearch.build(RECORDS);
+const rank = (query) => globalThis.KBSearch.search(INDEX, query).map(({ r, score }) => ({ id: r.id, s: score }));
 
 // ---- live AI mode -----------------------------------------------------------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
